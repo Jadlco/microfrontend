@@ -1,60 +1,62 @@
 /* 
 =========================================
-      COSMOOS CENTRAL DESIGN SYSTEM
+      OMNIERP CENTRAL DESIGN SYSTEM
 =========================================
-This stylesheet defines the sci-fi theme tokens and global classes.
+This stylesheet defines the corporate Light-Theme design system.
 Since all Microfrontends load into the Shell DOM, they automatically
 inherit these styles and variables, ensuring a unified aesthetic!
 */
 
-@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Outfit:wght@300;400;500;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Outfit:wght@300;400;500;600;700;900&display=swap');
 
 :root {
-  /* Colors */
-  --bg-deep: #05050b;
-  --bg-stars: #020205;
-  --color-cyber-cyan: #00f0ff;
-  --color-biolum-green: #39ff14;
-  --color-plasma-purple: #9d4edd;
-  --color-solar-crimson: #ff0055;
-  --color-gold-warning: #ffaa00;
-  --color-text-bright: #e2e8f0;
-  --color-text-muted: #64748b;
+  /* HSL-curated professional palette */
+  --bg-deep: #f8fafc; /* Slate 50 */
+  --bg-card: #ffffff; /* White */
+  --color-primary: #4f46e5; /* Indigo 600 */
+  --color-success: #0d9488; /* Teal 600 */
+  --color-warning: #d97706; /* Amber 600 */
+  --color-danger: #e11d48; /* Rose 600 */
+  --color-info: #0284c7; /* Sky 600 */
+  --color-text-bright: #0f172a; /* Slate 900 */
+  --color-text-muted: #64748b; /* Slate 500 */
+  --color-border: #e2e8f0; /* Slate 200 */
   
-  /* Glassmorphism */
-  --glass-bg: rgba(10, 10, 20, 0.65);
-  --glass-border: rgba(0, 240, 255, 0.15);
-  --glass-border-hover: rgba(0, 240, 255, 0.4);
-  --glass-blur: blur(12px);
-  --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
-
-  /* Glow Effects */
-  --neon-glow-cyan: 0 0 10px rgba(0, 240, 255, 0.35), 0 0 20px rgba(0, 240, 255, 0.15);
-  --neon-glow-green: 0 0 10px rgba(57, 255, 20, 0.35), 0 0 20px rgba(57, 255, 20, 0.15);
-  --neon-glow-purple: 0 0 10px rgba(157, 78, 221, 0.35), 0 0 20px rgba(157, 78, 221, 0.15);
-  --neon-glow-crimson: 0 0 15px rgba(255, 0, 85, 0.6), 0 0 30px rgba(255, 0, 85, 0.3);
-  --neon-glow-gold: 0 0 10px rgba(255, 170, 0, 0.35);
+  /* Glassmorphism & Shadow Play (Light Theme) */
+  --glass-bg: rgba(255, 255, 255, 0.85);
+  --glass-border: rgba(79, 70, 229, 0.08);
+  --glass-border-hover: rgba(79, 70, 229, 0.25);
+  --glass-blur: blur(10px);
+  --glass-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.04), 0 4px 6px -4px rgba(0, 0, 0, 0.04);
+  --glass-shadow-hover: 0 20px 25px -5px rgba(79, 70, 229, 0.08), 0 8px 10px -6px rgba(79, 70, 229, 0.08);
 
   /* Theme-specific Overrides */
-  --current-primary: var(--color-cyber-cyan);
-  --current-glow: var(--neon-glow-cyan);
+  --current-primary: var(--color-primary);
+  --current-glow: 0 0 12px rgba(79, 70, 229, 0.15);
   --current-border: var(--glass-border);
   --current-border-hover: var(--glass-border-hover);
+  
+  /* Retaining original variables for seamless backward compatibility */
+  --color-cyber-cyan: var(--color-primary);
+  --color-biolum-green: var(--color-success);
+  --color-plasma-purple: #8b5cf6; /* Violet 500 */
+  --color-solar-crimson: var(--color-danger);
+  --color-gold-warning: var(--color-warning);
 }
 
-/* RED ALERT MODE: When active, the shell applies this class to <body> */
+/* AUDIT ACTIVE MODE: When active, the shell applies this class to <body> */
 body.red-alert {
-  --bg-deep: #0c0205;
-  --current-primary: var(--color-solar-crimson);
-  --current-glow: var(--neon-glow-crimson);
-  --current-border: rgba(255, 0, 85, 0.3);
-  --current-border-hover: rgba(255, 0, 85, 0.7);
-  animation: red-alert-ambient-pulse 4s infinite ease-in-out;
+  --bg-deep: #fffbeb; /* Amber 50 */
+  --current-primary: var(--color-warning);
+  --current-glow: 0 0 15px rgba(217, 119, 6, 0.2);
+  --current-border: rgba(217, 119, 6, 0.15);
+  --current-border-hover: rgba(217, 119, 6, 0.4);
+  animation: audit-ambient-pulse 5s infinite ease-in-out;
 }
 
-@keyframes red-alert-ambient-pulse {
-  0%, 100% { background-color: #050102; }
-  50% { background-color: #120104; }
+@keyframes audit-ambient-pulse {
+  0%, 100% { background-color: #fffbeb; }
+  50% { background-color: #fef3c7; } /* Amber 100 */
 }
 
 /* Scrollbars */
@@ -63,16 +65,15 @@ body.red-alert {
   height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: rgba(10, 10, 20, 0.5);
+  background: rgba(0, 0, 0, 0.03);
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb {
-  background: var(--current-primary);
+  background: #cbd5e1;
   border-radius: 4px;
-  box-shadow: var(--current-glow);
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #ffffff;
+  background: var(--current-primary);
 }
 
 /* Core Document Styles */
@@ -87,13 +88,13 @@ html, body {
   height: 100vh;
   background-color: var(--bg-deep);
   color: var(--color-text-bright);
-  font-family: 'Outfit', system-ui, sans-serif;
+  font-family: 'Plus Jakarta Sans', 'Outfit', system-ui, sans-serif;
   overflow: hidden;
   position: relative;
   transition: background-color 0.8s ease;
 }
 
-/* Cosmic Animated Background (Starfield) */
+/* Corporate Subtle Dot Mesh Background */
 body::before {
   content: "";
   position: absolute;
@@ -101,177 +102,112 @@ body::before {
   left: 0;
   right: 0;
   bottom: 0;
-  background-image: 
-    radial-gradient(1.5px 1.5px at 20px 30px, #ffffff, rgba(0,0,0,0)),
-    radial-gradient(2px 2px at 40px 70px, rgba(255,255,255,0.8), rgba(0,0,0,0)),
-    radial-gradient(1.5px 1.5px at 50px 160px, rgba(0, 240, 255, 0.6), rgba(0,0,0,0)),
-    radial-gradient(2px 2px at 80px 120px, #ffffff, rgba(0,0,0,0)),
-    radial-gradient(2.5px 2px at 150px 30px, rgba(157, 78, 221, 0.5), rgba(0,0,0,0)),
-    radial-gradient(1px 1.5px at 110px 90px, #ffffff, rgba(0,0,0,0)),
-    radial-gradient(2px 2px at 190px 150px, rgba(255,255,255,0.5), rgba(0,0,0,0));
-  background-size: 250px 250px;
-  opacity: 0.35;
-  animation: cosmic-star-drift 200s linear infinite;
+  background-image: radial-gradient(rgba(0, 0, 0, 0.05) 1px, transparent 1px);
+  background-size: 24px 24px;
+  opacity: 0.8;
   z-index: 0;
   pointer-events: none;
 }
 
-@keyframes cosmic-star-drift {
-  from { background-position: 0 0; }
-  to { background-position: 500px 1000px; }
-}
-
-/* Digital Scanlines overlay for futuristic CRT look */
-body::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: linear-gradient(
-    rgba(18, 16, 16, 0) 50%, 
-    rgba(0, 0, 0, 0.15) 50%
-  ), linear-gradient(
-    90deg, 
-    rgba(255, 0, 0, 0.03), 
-    rgba(0, 255, 0, 0.01), 
-    rgba(0, 0, 255, 0.03)
-  );
-  background-size: 100% 4px, 6px 100%;
-  pointer-events: none;
-  z-index: 1000;
-  opacity: 0.7;
-}
-
 /* Core Structural layout utilities */
 h1, h2, h3, h4, h5 {
-  font-family: 'Orbitron', system-ui, sans-serif;
-  letter-spacing: 1.5px;
+  font-family: 'Outfit', sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.02em;
   margin-top: 0;
-  text-shadow: var(--current-glow);
+  color: var(--color-text-bright);
 }
 
-.text-cyan { color: var(--color-cyber-cyan); text-shadow: 0 0 8px rgba(0, 240, 255, 0.4); }
-.text-green { color: var(--color-biolum-green); text-shadow: 0 0 8px rgba(57, 255, 20, 0.4); }
-.text-purple { color: var(--color-plasma-purple); text-shadow: 0 0 8px rgba(157, 78, 221, 0.4); }
-.text-crimson { color: var(--color-solar-crimson); text-shadow: 0 0 8px rgba(255, 0, 85, 0.4); }
-.text-gold { color: var(--color-gold-warning); text-shadow: 0 0 8px rgba(255, 170, 0, 0.4); }
+.text-primary, .text-cyan { color: var(--color-primary); }
+.text-success, .text-green { color: var(--color-success); }
+.text-warning, .text-gold { color: var(--color-warning); }
+.text-danger, .text-crimson { color: var(--color-danger); }
+.text-purple { color: #8b5cf6; }
 
-/* Sci-fi Glassmorphism Panels */
-.cyber-panel {
-  background: var(--glass-bg);
+/* Premium Corporate Panels & Cards (Dual Compatibility) */
+.erp-card, .cyber-panel {
+  background: var(--bg-card);
   border: 1px solid var(--current-border);
-  border-radius: 8px;
+  border-radius: 12px;
   padding: 1.5rem;
-  backdrop-filter: var(--glass-blur);
-  -webkit-backdrop-filter: var(--glass-blur);
   box-shadow: var(--glass-shadow);
   transition: all 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
   position: relative;
   overflow: hidden;
 }
 
-.cyber-panel::before {
+/* Subtle corporate accents */
+.erp-card::before, .cyber-panel::before {
   content: "";
   position: absolute;
   top: 0;
   left: 0;
-  width: 10px;
-  height: 10px;
-  border-top: 2px solid var(--current-primary);
-  border-left: 2px solid var(--current-primary);
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, var(--current-primary), transparent);
+  opacity: 0.8;
 }
 
-.cyber-panel::after {
-  content: "";
-  position: absolute;
-  bottom: 0;
-  right: 0;
-  width: 10px;
-  height: 10px;
-  border-bottom: 2px solid var(--current-primary);
-  border-right: 2px solid var(--current-primary);
-}
-
-.cyber-panel:hover {
+.erp-card:hover, .cyber-panel:hover {
   border-color: var(--current-border-hover);
-  box-shadow: var(--glass-shadow), 0 0 15px rgba(0, 240, 255, 0.1);
+  box-shadow: var(--glass-shadow-hover);
   transform: translateY(-2px);
 }
 
-/* Neon Glow Buttons */
-.cyber-btn {
-  background: rgba(10, 10, 20, 0.8);
+/* Sleek Corporate Buttons (Dual Compatibility) */
+.erp-btn, .cyber-btn {
+  background: var(--bg-card);
   border: 1px solid var(--btn-color, var(--current-primary));
   color: var(--btn-color, var(--current-primary));
-  padding: 0.6rem 1.5rem;
-  font-family: 'Orbitron', sans-serif;
+  padding: 0.6rem 1.25rem;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 600;
   font-size: 0.85rem;
-  letter-spacing: 2px;
-  border-radius: 4px;
+  letter-spacing: -0.01em;
+  border-radius: 8px;
   cursor: pointer;
-  transition: all 0.3s ease;
+  transition: all 0.25s ease;
   position: relative;
-  text-transform: uppercase;
-  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
 }
 
-.cyber-btn::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: -100%;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(
-    120deg,
-    transparent,
-    rgba(255, 255, 255, 0.15),
-    transparent
-  );
-  transition: all 0.5s ease;
-}
-
-.cyber-btn:hover::before {
-  left: 100%;
-}
-
-.cyber-btn:hover {
+.erp-btn:hover, .cyber-btn:hover {
   background: var(--btn-color, var(--current-primary));
-  color: #000000;
-  box-shadow: 0 0 15px var(--btn-color, var(--current-primary));
-  font-weight: 700;
+  color: #ffffff !important;
+  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.15);
 }
 
-.cyber-btn:active {
+.erp-btn:active, .cyber-btn:active {
   transform: scale(0.97);
 }
 
-/* Cyber Form Controls */
-.cyber-input {
-  background: rgba(10, 10, 20, 0.8);
-  border: 1px solid var(--current-border);
+/* Premium Form Controls (Dual Compatibility) */
+.erp-input, .cyber-input {
+  background: var(--bg-card);
+  border: 1px solid var(--color-border);
   color: var(--color-text-bright);
-  padding: 0.6rem 1rem;
-  font-family: 'Outfit', sans-serif;
+  padding: 0.65rem 1rem;
+  font-family: inherit;
   font-size: 0.9rem;
-  border-radius: 4px;
+  border-radius: 8px;
   outline: none;
-  transition: all 0.3s ease;
+  transition: all 0.2s ease;
   width: 100%;
 }
 
-.cyber-input:focus {
+.erp-input:focus, .cyber-input:focus {
   border-color: var(--current-primary);
-  box-shadow: 0 0 10px rgba(0, 240, 255, 0.2);
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
 }
 
-/* Cyber Switch */
+/* Sleek Switch (Dual Compatibility) */
 .cyber-toggle {
   position: relative;
   display: inline-block;
-  width: 48px;
+  width: 44px;
   height: 24px;
 }
 
@@ -285,8 +221,7 @@ h1, h2, h3, h4, h5 {
   position: absolute;
   cursor: pointer;
   top: 0; left: 0; right: 0; bottom: 0;
-  background-color: rgba(255, 255, 255, 0.1);
-  border: 1px solid var(--current-border);
+  background-color: #cbd5e1;
   transition: .3s;
   border-radius: 12px;
 }
@@ -294,24 +229,22 @@ h1, h2, h3, h4, h5 {
 .cyber-slider:before {
   position: absolute;
   content: "";
-  height: 16px;
-  width: 16px;
+  height: 18px;
+  width: 18px;
   left: 3px;
   bottom: 3px;
-  background-color: var(--color-text-muted);
+  background-color: #ffffff;
   transition: .3s;
   border-radius: 50%;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
 }
 
 input:checked + .cyber-slider {
-  background-color: rgba(0, 240, 255, 0.15);
-  border-color: var(--current-primary);
+  background-color: var(--current-primary);
 }
 
 input:checked + .cyber-slider:before {
-  transform: translateX(24px);
-  background-color: var(--current-primary);
-  box-shadow: var(--current-glow);
+  transform: translateX(20px);
 }
 
 /* Blinking Alerts & Status indicators */
@@ -323,37 +256,65 @@ input:checked + .cyber-slider:before {
   margin-right: 8px;
 }
 
-.status-online { background-color: var(--color-biolum-green); box-shadow: var(--neon-glow-green); }
+.status-online { background-color: var(--color-success); box-shadow: 0 0 8px rgba(13, 148, 136, 0.4); }
 .status-offline { background-color: var(--color-text-muted); }
-.status-warning { background-color: var(--color-gold-warning); box-shadow: var(--neon-glow-gold); animation: pulse-blink 1.5s infinite ease-in-out; }
-.status-danger { background-color: var(--color-solar-crimson); box-shadow: var(--neon-glow-crimson); animation: pulse-blink 1s infinite ease-in-out; }
+.status-warning { background-color: var(--color-warning); box-shadow: 0 0 8px rgba(217, 119, 6, 0.4); animation: pulse-blink 1.5s infinite ease-in-out; }
+.status-danger { background-color: var(--color-danger); box-shadow: 0 0 8px rgba(225, 29, 72, 0.4); animation: pulse-blink 1s infinite ease-in-out; }
 
 @keyframes pulse-blink {
-  0%, 100% { opacity: 0.3; }
+  0%, 100% { opacity: 0.4; }
   50% { opacity: 1; }
 }
 
-/* Scanning Overlay Line Effect */
-.scanline-card {
-  position: relative;
+/* Removing futuristic CRT overlays */
+body::after {
+  display: none;
 }
 
 .scanline-card::before {
-  content: "";
-  position: absolute;
-  width: 100%;
-  height: 2px;
-  background: rgba(0, 240, 255, 0.2);
-  top: 0;
-  left: 0;
-  animation: scanning-bar 6s linear infinite;
-  pointer-events: none;
-  z-index: 10;
+  display: none;
 }
 
-@keyframes scanning-bar {
-  0% { top: 0%; opacity: 0; }
-  5% { opacity: 1; }
-  95% { opacity: 1; }
-  100% { top: 100%; opacity: 0; }
+/* Modern Badges */
+.erp-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  border-radius: 9999px;
+  text-transform: capitalize;
+}
+
+.erp-badge.success { background-color: #ccfbf1; color: #115e59; }
+.erp-badge.warning { background-color: #fef3c7; color: #92400e; }
+.erp-badge.danger { background-color: #ffe4e6; color: #9f1239; }
+.erp-badge.info { background-color: #e0f2fe; color: #075985; }
+
+/* Nice tables */
+.erp-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.erp-table th {
+  padding: 0.75rem 1rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  border-bottom: 2px solid var(--color-border);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.erp-table td {
+  padding: 1rem;
+  border-bottom: 1px solid var(--color-border);
+  font-size: 0.9rem;
+  color: var(--color-text-bright);
+}
+
+.erp-table tr:hover {
+  background-color: rgba(79, 70, 229, 0.02);
 }

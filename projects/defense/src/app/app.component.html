@@ -1,143 +1,101 @@
-<div class="mfe-content" [class.danger-zone]="redAlertActive">
-  
-  <!-- TACTICAL MONITOR GRID -->
-  <div class="tactical-grid">
-    
-    <!-- THREAT SEVERITY CARD -->
-    <div class="cyber-panel status-card" [class.threat-critical]="threatLevel === 'CRITICAL' || threatLevel === 'HIGH'">
-      <div class="card-tag">SENSORS THREAT AUDIT</div>
-      <h3>THREAT LEVEL</h3>
-      <div class="stat-value" [class.text-cyan]="threatLevel==='LOW'" [class.text-gold]="threatLevel==='MEDIUM'" [class.text-crimson]="threatLevel==='HIGH' || threatLevel==='CRITICAL'">
-        {{ threatLevel }}
-      </div>
-      <div class="stat-desc">Intercept Vector: <span class="text-cyan font-mono">{{ targetDistance }} km</span></div>
+<div class="mfe-container" [class.audit-locked]="auditActive">
+  <div class="mfe-header">
+    <div class="header-icon">💼</div>
+    <div>
+      <h2 class="mfe-title">Contabilidad, Costos & Auditoría</h2>
+      <p class="mfe-subtitle">Administración de balances generales, presupuestos por departamento y libro contable general.</p>
     </div>
-
-    <!-- SHIELD CAPACITOR CARD -->
-    <div class="cyber-panel status-card">
-      <div class="card-tag">DEFLECTOR STATUS</div>
-      <h3>DEFLECTOR SHIELDS</h3>
-      <div class="stat-value text-purple">{{ shieldCapacitor }}%</div>
-      <div class="gauge-track">
-        <div class="gauge-fill purple-fill" [style.width.%]="shieldCapacitor"></div>
-      </div>
-    </div>
-
-    <!-- ARMAMENTS POWER CHARGE -->
-    <div class="cyber-panel status-card">
-      <div class="card-tag">COAXIAL PHASER CELLS</div>
-      <h3>PHASER BANK CHARGE</h3>
-      <div class="stat-value text-gold">{{ phaserCharge }}%</div>
-      <div class="gauge-track">
-        <div class="gauge-fill" [style.width.%]="phaserCharge" [class.warning-fill]="phaserCharge > 70"></div>
-      </div>
-    </div>
-
   </div>
 
-  <!-- RADAR STAR-MAP SPLIT -->
-  <div class="radar-split">
-    
-    <!-- DYNAMIC SVG SONAR MAP -->
-    <div class="cyber-panel radar-map-box">
-      <div class="card-tag">SONAR DECK GRID</div>
-      <h3>TACTICAL RADAR SCOPE</h3>
-      
-      <div class="radar-chamber">
-        <svg viewBox="0 0 200 200" class="radar-svg">
-          <!-- Concentric rings -->
-          <circle cx="100" cy="100" r="90" stroke="rgba(0, 240, 255, 0.08)" stroke-width="1" fill="none" />
-          <circle cx="100" cy="100" r="65" stroke="rgba(0, 240, 255, 0.1)" stroke-width="1" stroke-dasharray="4, 3" fill="none" />
-          <circle cx="100" cy="100" r="40" stroke="rgba(0, 240, 255, 0.08)" stroke-width="1" fill="none" fill-opacity="0" />
-          <circle cx="100" cy="100" r="15" stroke="rgba(0, 240, 255, 0.15)" stroke-width="1" fill="none" />
-          
-          <!-- Radar Grid Lines -->
-          <line x1="100" y1="10" x2="100" y2="190" stroke="rgba(0, 240, 255, 0.05)" stroke-width="1" />
-          <line x1="10" y1="100" x2="190" y2="100" stroke="rgba(0, 240, 255, 0.05)" stroke-width="1" />
-          
-          <!-- Central station CosmoOS -->
-          <circle cx="100" cy="100" r="6" fill="var(--color-plasma-purple)" class="pulse-station" />
-          <text x="108" y="103" font-size="6" font-family="Orbitron" fill="var(--color-plasma-purple)">COSMO-HQ</text>
-          
-          <!-- SONAR ROTATING SCANNER LINE -->
-          <line x1="100" y1="100" x2="100" y2="10" stroke="var(--current-primary)" stroke-width="1.5" class="radar-sweep" />
-          
-          <!-- FRIENDLY SHUTTLE NODE -->
-          <g>
-            <circle cx="60" cy="70" r="4" fill="var(--color-biolum-green)" class="radar-node-friendly" />
-            <text x="66" y="72" font-size="5" font-family="monospace" fill="var(--color-biolum-green)">CV-MESSENGER</text>
-          </g>
+  <!-- WARNING BANNER WHEN AUDIT ACTIVE -->
+  <div *ngIf="auditActive" class="audit-warning-banner">
+    <div class="warning-animation-pulse"></div>
+    <div class="warning-banner-text">
+      <strong>⚠️ MODO DE AUDITORÍA FISCAL ENGANCHADO</strong>
+      <p>Todos los asientos del libro diario y conciliaciones bancarias están temporalmente congelados para revisión externa.</p>
+    </div>
+  </div>
 
-          <!-- PASSING ASTEROID -->
-          <g>
-            <circle [attr.cx]="asteroidX" [attr.cy]="asteroidY" r="3.5" fill="var(--color-gold-warning)" class="radar-node-asteroid" />
-            <text [attr.x]="asteroidX + 6" [attr.y]="asteroidY + 2" font-size="4.5" font-family="monospace" fill="var(--color-gold-warning)">AST-942</text>
-          </g>
+  <div class="mfe-content-grid">
+    <!-- LEFT PANEL: Budgets Allocated -->
+    <div class="grid-left erp-card">
+      <h3 class="card-title">Presupuestos de Operación (Q2)</h3>
+      <p class="meta-desc">Porcentaje de ejercicio y capital remanente por partida autorizada.</p>
 
-          <!-- INTERCEPT HOSTILE SHIP VECTOR -->
-          <g *ngIf="targetTracking">
-            <circle [attr.cx]="hostileX" [attr.cy]="hostileY" r="5.5" fill="var(--color-solar-crimson)" class="radar-node-hostile" />
-            <text [attr.x]="hostileX + 8" [attr.y]="hostileY + 3" font-size="5.5" font-family="Orbitron" font-weight="bold" fill="var(--color-solar-crimson)">INTERCEPT-LOCK</text>
-            
-            <!-- Target crosshairs lock reticle surrounding hostile node -->
-            <g class="reticle-lock" [style.transform]="'translate(' + hostileX + 'px,' + hostileY + 'px)'">
-              <circle cx="0" cy="0" r="10" stroke="var(--color-solar-crimson)" stroke-width="1" stroke-dasharray="3, 3" fill="none" class="reticle-spin" />
-              <line x1="-13" y1="0" x2="-8" y2="0" stroke="var(--color-solar-crimson)" stroke-width="1" />
-              <line x1="8" y1="0" x2="13" y2="0" stroke="var(--color-solar-crimson)" stroke-width="1" />
-              <line x1="0" y1="-13" x2="0" y2="-8" stroke="var(--color-solar-crimson)" stroke-width="1" />
-              <line x1="0" y1="8" x2="0" y2="13" stroke="var(--color-solar-crimson)" stroke-width="1" />
-            </g>
-          </g>
-        </svg>
-        
-        <div class="grid-sweep-line"></div>
+      <div class="budget-items-list">
+        <div *ngFor="let b of budgets" class="budget-progress-item">
+          <div class="budget-labels">
+            <span class="budget-name text-bold">{{ b.name }}</span>
+            <span class="budget-vals">${{ b.spent | number }} / ${{ b.allocated | number }}</span>
+          </div>
+          <div class="gauge-track">
+            <div class="gauge-fill" 
+                 [class.success-fill]="b.color === 'success'"
+                 [class.info-fill]="b.color === 'info'"
+                 [class.purple-fill]="b.color === 'purple'"
+                 [class.warning-fill]="b.color === 'warning'"
+                 [style.width.%]="(b.spent / b.allocated) * 100"></div>
+          </div>
+          <div class="budget-meta-percent">
+            <span>{{ (b.spent / b.allocated) * 100 }}% ejercido</span>
+            <span class="text-success">Disponible: ${{ b.allocated - b.spent | number }}</span>
+          </div>
+        </div>
       </div>
     </div>
 
-    <!-- TACTICAL ACTION PANEL -->
-    <div class="cyber-panel weapon-calibrations">
-      <div class="card-tag">ACTUATORS ARSENAL</div>
-      <h3>TACTICAL ACTION COMMAND</h3>
-
-      <!-- ARMED SWITCH -->
-      <div class="relay-card armed-relay">
-        <span class="relay-title">WEAPONS DIRECTIVE ARMED</span>
-        <div class="relay-control">
-          <span class="relay-state" [class.text-crimson]="isWeaponsArmed">{{ isWeaponsArmed ? 'HOT / HIGH LAUNCH' : 'INHIBIT / STANDBY' }}</span>
-          <label class="cyber-toggle">
-            <input type="checkbox" [checked]="isWeaponsArmed" (change)="toggleWeapons()">
-            <span class="cyber-slider"></span>
-          </label>
-        </div>
-      </div>
-
-      <!-- PHASER SLIDER -->
-      <div class="control-slider-group" *ngIf="isWeaponsArmed">
-        <div class="slider-meta">
-          <label>PHASER RESONATOR LEVEL</label>
-          <span class="text-gold">{{ phaserCharge }}%</span>
-        </div>
-        <input type="range" class="mfe-range" min="0" max="100" [(ngModel)]="phaserCharge">
-        <span class="slider-hint">Direct weapon output energy ratios.</span>
-      </div>
-
-      <!-- ACTIONS COMBAT buttons -->
-      <div class="tactical-actions-box">
-        <button class="cyber-btn shield-charge-btn" (click)="chargeShields()">RECHARGE COILS</button>
-        <button class="cyber-btn flares-btn" (click)="fireFlares()">LAUNCH DECOY FLARE</button>
-      </div>
-
-      <!-- ALARM ACTUATOR BANNER TRIGGER -->
-      <div class="red-alert-trigger-box">
-        <button class="cyber-btn alert-heavy-btn" [class.alert-active]="redAlertActive" (click)="toggleRedAlert()">
-          <span class="hazard-stripe"></span>
-          <span class="btn-alert-text">{{ redAlertActive ? 'SECURE STANDBY RATIO' : 'TRIGGER RED ALERT' }}</span>
-          <span class="hazard-stripe"></span>
+    <!-- RIGHT PANEL: Invoices & Invoices Ledger -->
+    <div class="grid-right-main erp-card">
+      <div class="card-header-row">
+        <h3 class="card-title">Libro Diario de Facturación (Últimos Movimientos)</h3>
+        <button class="erp-btn reconciliation-btn" (click)="triggerReconciliation()" [disabled]="auditActive">
+          <span>🔄</span> Conciliar Cuentas
         </button>
       </div>
+      <p class="meta-desc">Registro y cotejo de facturas de proveedores contra órdenes de compra correspondientes.</p>
 
+      <div class="table-container">
+        <table class="erp-table">
+          <thead>
+            <tr>
+              <th>Folio Factura</th>
+              <th>Proveedor</th>
+              <th>Concepto</th>
+              <th>Monto</th>
+              <th>Estado Cobro</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let inv of invoices">
+              <td class="text-bold">{{ inv.id }}</td>
+              <td>{{ inv.vendor }}</td>
+              <td>{{ inv.concept }}</td>
+              <td class="text-bold">${{ inv.amount | number }} USD</td>
+              <td>
+                <span class="erp-badge" 
+                      [class.success]="inv.status === 'Auditada'"
+                      [class.warning]="inv.status === 'Pendiente'"
+                      [class.danger]="inv.status === 'Rechazada'">
+                  {{ inv.status }}
+                </span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- AUDITOR TRIGGER CONSOLE -->
+      <div class="audit-activation-footer">
+        <div class="audit-footer-desc">
+          <h4 class="text-bold">Consola del Auditor General</h4>
+          <p>Dispara una auditoría general. Este evento bloqueará temporalmente las operaciones en los remotes de Ventas y Recursos Humanos.</p>
+        </div>
+        <button class="erp-btn audit-trigger-btn"
+                [style.--btn-color]="auditActive ? 'var(--color-success)' : 'var(--color-warning)'"
+                (click)="toggleAuditMode()">
+          <span>🔒</span> {{ auditActive ? 'Liberar Operaciones' : 'Iniciar Auditoría General' }}
+        </button>
+      </div>
     </div>
-
   </div>
-
 </div>

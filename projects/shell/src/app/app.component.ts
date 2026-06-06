@@ -18,33 +18,36 @@ interface SystemNotification {
   styleUrl: './app.component.css'
 })
 export class AppComponent implements OnInit, OnDestroy {
-  title = 'CosmoOS Core';
+  title = 'OmniERP Hub';
   currentTime: string = '';
   private clockInterval: any;
   
-  // Simulated System Stats
-  cpuUsage: number = 42;
-  memUsage: number = 68;
-  gravityCore: number = 100;
-  reactorCore: number = 85;
-  shieldLevel: number = 100;
+  // Realtime ERP KPIs
+  totalEmployees: number = 12;
+  salesToday: number = 12450;
+  unresolvedTickets: number = 4;
   
-  isRedAlert: boolean = false;
+  // Server performance metrics
+  serverLoad: number = 32;
+  dbSyncStatus: number = 100;
+  budgetUsedPct: number = 65;
   
-  // Notification Feed
+  isRedAlert: boolean = false; // maps to isRedAlert/auditMode
+  
+  // Corporate activity feed
   notifications: SystemNotification[] = [
     {
       id: '1',
-      time: '08:14:02',
-      source: 'CORE',
-      message: 'CosmoOS v4.2 boot sequence completed successfully.',
+      time: '09:00:00',
+      source: 'SISTEMA',
+      message: 'Plataforma OmniERP v5.0 cargada con éxito. Todos los nodos remotos de base de datos están sincronizados.',
       type: 'success'
     },
     {
       id: '2',
-      time: '08:15:30',
-      source: 'BIOSPHERE',
-      message: 'Oxygen synthesis grid adjusted to optimal daylight levels.',
+      time: '09:02:15',
+      source: 'RECURSOS HUMANOS',
+      message: 'Registro de asistencia matutina cerrado. Asistencia corporativa del 98%.',
       type: 'info'
     }
   ];
@@ -60,10 +63,14 @@ export class AppComponent implements OnInit, OnDestroy {
     window.addEventListener('red-alert', this.handleRedAlertEvent as EventListener);
     window.addEventListener('core-log', this.handleCoreLogEvent as EventListener);
     
-    // Add periodic warning simulations to keep the interface lively!
+    // Periodical corporate activity simulations to make the dashboard feel alive!
     setTimeout(() => {
-      this.addNotification('TELEMETRY', 'Reactor chamber heat flux +/- 1.2%. Stabilizers active.', 'warning');
-    }, 5000);
+      this.addNotification('CONTABILIDAD', 'Conciliación bancaria completada para el balance de Mayo. Todo en orden.', 'success');
+    }, 4000);
+    
+    setTimeout(() => {
+      this.addNotification('SOPORTE', 'Nuevo ticket de soporte técnico asignado automáticamente (#4012 - Slack SSO).', 'warning');
+    }, 12000);
   }
 
   ngOnDestroy() {
@@ -80,21 +87,15 @@ export class AppComponent implements OnInit, OnDestroy {
   }
 
   simulateStats() {
-    // Subtle fluctuations to look alive
-    const deltaCpu = (Math.random() - 0.5) * 4;
-    this.cpuUsage = Math.min(100, Math.max(10, Math.round(this.cpuUsage + deltaCpu)));
+    // Subtle server load fluctuations
+    const deltaLoad = (Math.random() - 0.5) * 6;
+    this.serverLoad = Math.min(100, Math.max(15, Math.round(this.serverLoad + deltaLoad)));
     
-    const deltaMem = (Math.random() - 0.5) * 2;
-    this.memUsage = Math.min(100, Math.max(10, Math.round(this.memUsage + deltaMem)));
-    
-    if (this.isRedAlert) {
-      this.shieldLevel = Math.max(40, Math.round(this.shieldLevel - Math.random() * 2));
-      this.reactorCore = Math.min(100, Math.max(90, Math.round(this.reactorCore + (Math.random() - 0.3) * 3)));
-    } else {
-      if (this.shieldLevel < 100) {
-        this.shieldLevel = Math.min(100, this.shieldLevel + 1);
-      }
-      this.reactorCore = Math.min(90, Math.max(70, Math.round(this.reactorCore + (Math.random() - 0.5) * 2)));
+    // Slow db synchronization checks
+    if (Math.random() > 0.85) {
+      this.dbSyncStatus = Math.min(100, Math.max(92, Math.round(100 - Math.random() * 4)));
+    } else if (this.dbSyncStatus < 100) {
+      this.dbSyncStatus = Math.min(100, this.dbSyncStatus + 1);
     }
   }
 
@@ -105,19 +106,31 @@ export class AppComponent implements OnInit, OnDestroy {
     // Toggle class on body for global CSS warning styling
     if (active) {
       document.body.classList.add('red-alert');
-      this.addNotification('TACTICAL', 'RED ALERT INITIATED! Weapon systems charging, shields on high standby.', 'danger');
-      this.speak('Red alert initiated. Weapon systems charging. Deflectors active.');
+      this.addNotification('AUDITORÍA', 'AUDITORÍA FISCAL INICIADA: Registros financieros congelados para conciliación general.', 'danger');
+      this.speak('Atención. Auditoría fiscal y de procesos iniciada. Verificando la integridad de los balances y registros corporativos.');
     } else {
       document.body.classList.remove('red-alert');
-      this.addNotification('TACTICAL', 'Red alert canceled. Standby state restored.', 'success');
-      this.speak('Threat neutralized. Standby state restored.');
+      this.addNotification('AUDITORÍA', 'Auditoría fiscal concluida de forma satisfactoria. Modo operativo normal restaurado.', 'success');
+      this.speak('Auditoría concluida. Registros validados de forma satisfactoria. Modo operativo normal restaurado.');
     }
   };
 
   handleCoreLogEvent = (event: CustomEvent) => {
-    const { source, message, type } = event.detail || {};
+    const { source, message, type, eventType, val } = event.detail || {};
     if (source && message) {
       this.addNotification(source, message, type || 'info');
+      
+      // Reactive state modification based on event types from remotes!
+      if (eventType === 'hire') {
+        this.totalEmployees++;
+      } else if (eventType === 'sale') {
+        const amount = Number(val) || 0;
+        this.salesToday += amount;
+      } else if (eventType === 'ticket') {
+        this.unresolvedTickets++;
+      } else if (eventType === 'ticket-resolve') {
+        this.unresolvedTickets = Math.max(0, this.unresolvedTickets - 1);
+      }
     }
   };
 
@@ -140,12 +153,15 @@ export class AppComponent implements OnInit, OnDestroy {
     if ('speechSynthesis' in window) {
       window.speechSynthesis.cancel();
       const utterance = new SpeechSynthesisUtterance(phrase);
-      utterance.rate = 1.05;
-      utterance.pitch = 0.9;
-      // Force an english/sci-fi female sounding voice if possible, or just default
+      utterance.lang = 'es-ES'; // Set language to Spanish for beautiful vocalization
+      utterance.rate = 1.0;
+      utterance.pitch = 1.0;
+      
       const voices = window.speechSynthesis.getVoices();
-      const siriVoice = voices.find(v => v.name.includes('Samantha') || v.name.includes('Google US English'));
-      if (siriVoice) utterance.voice = siriVoice;
+      const spanishVoice = voices.find(v => v.lang.includes('es') || v.name.includes('Monica') || v.name.includes('Jorge') || v.name.includes('Google Español'));
+      if (spanishVoice) {
+        utterance.voice = spanishVoice;
+      }
       window.speechSynthesis.speak(utterance);
     }
   }

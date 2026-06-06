@@ -1,161 +1,103 @@
-<div class="mfe-content">
-  
-  <!-- DOME SECTOR SELECTOR TABS -->
-  <div class="sector-tabs">
-    <button class="tab-btn" [class.active-tab]="activeDomeSector === 'ALPHA'" (click)="selectSector('ALPHA')">
-      <span class="sector-dot green-dot"></span>
-      SECTOR ALPHA: AGRI-CROPS
-    </button>
-    <button class="tab-btn" [class.active-tab]="activeDomeSector === 'BETA'" (click)="selectSector('BETA')">
-      <span class="sector-dot purple-dot"></span>
-      SECTOR BETA: HYDROPONICS
-    </button>
-    <button class="tab-btn" [class.active-tab]="activeDomeSector === 'GAMMA'" (click)="selectSector('GAMMA')">
-      <span class="sector-dot amber-dot"></span>
-      SECTOR GAMMA: OXYGEN FORESTS
-    </button>
+<div class="mfe-container">
+  <div class="mfe-header">
+    <div class="header-icon">📈</div>
+    <div>
+      <h2 class="mfe-title">Ventas & Registro de Facturación</h2>
+      <p class="mfe-subtitle">Monitoreo de ingresos consolidados diarios y colocación de licencias corporativas.</p>
+    </div>
   </div>
 
-  <!-- BIO METRICS GRID -->
-  <div class="bio-metrics-grid">
-    
-    <!-- THERMAL STATE -->
-    <div class="cyber-panel bio-card">
-      <div class="card-tag">BIOSPHERE INCUBATOR</div>
-      <h4>CURRENT TEMP</h4>
-      <div class="bio-value text-green">{{ currentTemp }} <span class="bio-unit">°C</span></div>
-      <div class="bio-desc">Target: {{ targetTemp }}°C • Climate control normal.</div>
-    </div>
+  <div class="mfe-content-grid">
+    <!-- LEFT PANEL: Goal SVG Radial Progress -->
+    <div class="grid-left erp-card radial-card">
+      <h3 class="card-title">Progreso de Meta</h3>
+      <p class="meta-desc">Meta diaria de facturación comercial: $25,000 USD</p>
 
-    <!-- SOIL MOISTURE -->
-    <div class="cyber-panel bio-card" [class.dry-alert]="soilMoisture < 25">
-      <div class="card-tag">SOIL SATURATION</div>
-      <h4>SOIL MOISTURE</h4>
-      <div class="bio-value text-cyan">{{ soilMoisture }}<span class="bio-unit">%</span></div>
-      <div class="gauge-track">
-        <div class="gauge-fill success-fill" [style.width.%]="soilMoisture" [class.danger-fill]="soilMoisture < 25"></div>
-      </div>
-    </div>
-
-    <!-- ATMOSPHERIC PRESSURE -->
-    <div class="cyber-panel bio-card">
-      <div class="card-tag">BAROMETRIC SEAL</div>
-      <h4>DOME PRESSURE</h4>
-      <div class="bio-value text-purple">{{ domePressure }} <span class="bio-unit">atm</span></div>
-      <div class="bio-desc">Vacuum isolation status secure.</div>
-    </div>
-
-    <!-- CO2 LEVEL -->
-    <div class="cyber-panel bio-card">
-      <div class="card-tag">CARBON SYNTHESIS</div>
-      <h4>CO2 LEVEL</h4>
-      <div class="bio-value text-gold">{{ co2Mix }} <span class="bio-unit">ppm</span></div>
-      <div class="bio-desc">O2 ratio synthesis index.</div>
-    </div>
-
-  </div>
-
-  <!-- CLIMATE TUNING PANELS -->
-  <div class="climate-layout">
-    
-    <!-- GRAPHICAL SEEDLING SCANNER -->
-    <div class="cyber-panel plant-scanner">
-      <div class="card-tag">GROWTH RADAR SCANNER</div>
-      <h3>BOTANICAL HEALTH HARMONICS</h3>
-      
-      <div class="plant-chamber">
-        <!-- Botanical Seedling Graphic in SVG -->
-        <svg viewBox="0 0 100 100" class="plant-svg">
-          <!-- Background scanning circle -->
-          <circle cx="50" cy="50" r="42" stroke="rgba(57, 255, 20, 0.08)" stroke-width="1.5" stroke-dasharray="4, 4" fill="none" />
-          <circle cx="50" cy="50" r="28" stroke="rgba(57, 255, 20, 0.05)" stroke-width="1" fill="none" />
-          
-          <!-- Animated sprinkler drops if active -->
-          <g *ngIf="sprinklersActive" class="water-drops">
-            <line x1="30" y1="20" x2="30" y2="40" stroke="#00f0ff" stroke-width="1.5" stroke-dasharray="3, 3" />
-            <line x1="50" y1="15" x2="50" y2="35" stroke="#00f0ff" stroke-width="1.5" stroke-dasharray="3, 3" />
-            <line x1="70" y1="20" x2="70" y2="40" stroke="#00f0ff" stroke-width="1.5" stroke-dasharray="3, 3" />
-          </g>
-
-          <!-- Ground base -->
-          <path d="M 25,80 Q 50,75 75,80" stroke="rgba(255,255,255,0.15)" stroke-width="2" fill="none" />
-          
-          <!-- Seedling Plant Stem -->
-          <path d="M 50,80 Q 50,60 46,45" stroke="var(--color-biolum-green)" stroke-width="3" fill="none" class="stem-grow" />
-          
-          <!-- Seedling Leaves -->
-          <path d="M 46,45 Q 35,38 38,48 Q 45,52 46,45" fill="var(--color-biolum-green)" class="leaf-left" />
-          <path d="M 46,45 Q 58,40 54,51 Q 48,53 46,45" fill="var(--color-biolum-green)" class="leaf-right" />
-          <path d="M 46,45 Q 45,30 48,30 Q 51,32 46,45" fill="var(--color-biolum-green)" class="leaf-top" />
-          
-          <!-- Glowing growth aura circle -->
-          <circle cx="48" cy="42" r="10" fill="none" stroke="var(--color-biolum-green)" stroke-width="1" stroke-dasharray="3, 2" class="growth-aura" />
+      <div class="radial-svg-container">
+        <svg class="radial-progress-svg" viewBox="0 0 120 120">
+          <!-- Background Track -->
+          <circle class="radial-track" cx="60" cy="60" r="54"></circle>
+          <!-- Progress Indicator -->
+          <circle class="radial-fill" cx="60" cy="60" r="54"
+                  [style.strokeDashoffset]="strokeDashoffset"></circle>
         </svg>
-        
-        <div class="sprinkler-overlay" *ngIf="sprinklersActive">
-          <div class="mist-cloud"></div>
-          <span class="irrigation-text blink text-cyan">IRRIGATION SHOWER ACTIVE</span>
+        <div class="radial-center-text">
+          <span class="radial-number">{{ targetPercentage }}%</span>
+          <span class="radial-label">COMPLETO</span>
+        </div>
+      </div>
+
+      <div class="billing-kpis-list">
+        <div class="kpi-bullet">
+          <span class="bullet-label">Facturado Hoy:</span>
+          <span class="bullet-val text-primary">${{ currentSales | number:'1.0-0' }}</span>
+        </div>
+        <div class="kpi-bullet">
+          <span class="bullet-label">Faltante Meta:</span>
+          <span class="bullet-val text-bold">${{ (salesTarget - currentSales > 0 ? salesTarget - currentSales : 0) | number:'1.0-0' }}</span>
         </div>
       </div>
     </div>
 
-    <!-- CLIMATE CONTROLS PANEL -->
-    <div class="cyber-panel environmental-tuner">
-      <div class="card-tag">ATMOSPHERE INTERFACE</div>
-      <h3>CLIMATE PROFILE CONFIG</h3>
+    <!-- CENTER PANEL: Register Sale Form -->
+    <div class="grid-center erp-card">
+      <h3 class="card-title">Registrar Nueva Venta</h3>
+      <p class="meta-desc">Ingresa los detalles de la orden cerrada para facturación inmediata.</p>
 
-      <!-- TEMPERATURE SLIDER -->
-      <div class="control-slider-group">
-        <div class="slider-meta">
-          <label>INCUBATION TEMPERATURE</label>
-          <span class="text-green">{{ targetTemp }}°C</span>
+      <form (submit)="registerSale(); $event.preventDefault();" class="sale-form">
+        <div class="form-group">
+          <label>Nombre del Cliente</label>
+          <input type="text" name="client" [(ngModel)]="clientName" placeholder="ej. Stark Industries" class="erp-input" required />
         </div>
-        <input type="range" class="mfe-range" min="12" max="36" [(ngModel)]="targetTemp">
-        <span class="slider-hint">Regulates artificial photosynthesis and incubation parameters.</span>
-      </div>
 
-      <!-- CO2 MIX -->
-      <div class="control-slider-group">
-        <div class="slider-meta">
-          <label>CO2 MIX LEVEL</label>
-          <span class="text-gold">{{ co2Mix }} ppm</span>
+        <div class="form-group">
+          <label>Servicio o Licencia Vendida</label>
+          <select name="product" [(ngModel)]="selectedProduct" class="erp-input">
+            <option value="SaaS Enterprise Licenses">Licencias SaaS Enterprise</option>
+            <option value="Cloud Consulting">Consultoría Cloud / DevOps</option>
+            <option value="API Infrastructure SSO">Infraestructura SSO API</option>
+            <option value="Soporte Premium 24/7">Soporte Continuo Premium</option>
+          </select>
         </div>
-        <div class="co2-indicators">
-          <span class="co2-status" [class.text-green]="co2Mix >= 400 && co2Mix <= 600" [class.text-gold]="co2Mix > 600">
-            {{ co2Mix > 600 ? 'HEAVY CARBON RICH' : 'OPTIMAL DAYLIGHT MIX' }}
-          </span>
-        </div>
-      </div>
 
-      <!-- TOGGLES -->
-      <div class="relays-grid">
-        <!-- SPRINKLER RELAY -->
-        <div class="relay-card">
-          <span class="relay-title">SPRINKLERS FEED</span>
-          <div class="relay-control">
-            <span class="relay-state" [class.text-cyan]="sprinklersActive">{{ sprinklersActive ? 'RUNNING' : 'OFFLINE' }}</span>
-            <label class="cyber-toggle">
-              <input type="checkbox" [checked]="sprinklersActive" (change)="toggleSprinklers()">
-              <span class="cyber-slider"></span>
-            </label>
+        <div class="form-row-half">
+          <div class="form-group">
+            <label>Cantidad</label>
+            <input type="number" name="qty" [(ngModel)]="quantity" class="erp-input" min="1" required />
+          </div>
+
+          <div class="form-group">
+            <label>Precio Unitario (USD)</label>
+            <input type="number" name="price" [(ngModel)]="pricePerUnit" class="erp-input" min="1" required />
           </div>
         </div>
 
-        <!-- VENTILATOR RELAY -->
-        <div class="relay-card">
-          <span class="relay-title">ATMOSPHERE FANS</span>
-          <div class="relay-control">
-            <span class="relay-state" [class.text-green]="ventilationActive">{{ ventilationActive ? 'EXTRACT' : 'SEALED' }}</span>
-            <label class="cyber-toggle">
-              <input type="checkbox" [checked]="ventilationActive" (change)="toggleVentilation()">
-              <span class="cyber-slider"></span>
-            </label>
-          </div>
+        <div class="sale-preview-banner">
+          <span>Subtotal + IVA Calculado:</span>
+          <span class="preview-amount">${{ (quantity * pricePerUnit * 1.16) | number:'1.0-2' }} USD</span>
         </div>
-      </div>
 
+        <button type="submit" class="erp-btn submit-sale-btn">
+          <span>💰</span> Procesar y Generar Factura
+        </button>
+      </form>
     </div>
 
+    <!-- RIGHT PANEL: Orders Ledger -->
+    <div class="grid-right erp-card">
+      <h3 class="card-title">Libro de Órdenes</h3>
+      <p class="meta-desc">Transacciones autorizadas en el periodo en curso.</p>
+
+      <div class="ledger-list">
+        <div *ngFor="let order of orders" class="ledger-item">
+          <div class="ledger-header">
+            <span class="ledger-client">{{ order.client }}</span>
+            <span class="ledger-time">{{ order.date }}</span>
+          </div>
+          <p class="ledger-product">{{ order.product }}</p>
+          <p class="ledger-amount text-success">+${{ order.amount | number }}</p>
+        </div>
+      </div>
+    </div>
   </div>
-
 </div>

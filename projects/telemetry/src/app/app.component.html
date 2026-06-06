@@ -1,127 +1,103 @@
-<div class="mfe-content">
-  
-  <!-- TELEMETRY STATS GRID -->
-  <div class="stats-grid">
-    
-    <!-- POWER OUTPUT -->
-    <div class="cyber-panel stat-card">
-      <div class="card-tag">GRID GEN STATUS</div>
-      <h3>POWER OUTPUT</h3>
-      <div class="stat-value text-cyan">
-        {{ powerOutput }} <span class="stat-unit">GW</span>
-      </div>
-      <div class="stat-desc">Plasma core flux generation factor.</div>
+<div class="mfe-container">
+  <div class="mfe-header">
+    <div class="header-icon">👥</div>
+    <div>
+      <h2 class="mfe-title">Recursos Humanos & Plantilla</h2>
+      <p class="mfe-subtitle">Gestión centralizada de personal y expedientes de nómina corporativos.</p>
     </div>
-
-    <!-- CORE TEMPERATURE -->
-    <div class="cyber-panel stat-card" [class.overheat-panel]="isOverheating">
-      <div class="card-tag">THERMAL HARMONICS</div>
-      <h3>CORE TEMP</h3>
-      <div class="stat-value" [class.text-green]="!isOverheating" [class.text-crimson]="isOverheating">
-        {{ coreTemp }} <span class="stat-unit">°C</span>
-      </div>
-      <div class="stat-desc" *ngIf="!isOverheating">Within acceptable thermal boundaries.</div>
-      <div class="stat-desc text-crimson blink" *ngIf="isOverheating">WARNING: REACTOR HEAT LEVEL CRITICAL!</div>
-    </div>
-
-    <!-- REACTOR STABILITY -->
-    <div class="cyber-panel stat-card" [class.unstable-panel]="coreStability < 60">
-      <div class="card-tag">CONTAINMENT QUALITY</div>
-      <h3>CORE STABILITY</h3>
-      <div class="stat-value" [class.text-green]="coreStability >= 75" [class.text-gold]="coreStability < 75 && coreStability >= 50" [class.text-crimson]="coreStability < 50">
-        {{ coreStability }}<span class="stat-unit">%</span>
-      </div>
-      <div class="stat-desc">Magnetic boundary holding matrix.</div>
-    </div>
-
   </div>
 
-  <!-- REACTOR REACTOR GRID LAYOUT -->
-  <div class="reactor-grid">
-    
-    <!-- VISUAL REACTOR TORUS CORE -->
-    <div class="cyber-panel reactor-display">
-      <div class="card-tag">VISUAL TORUS CHAMBER</div>
-      <h3>PLASMA FUSION HARMONICS</h3>
-      
-      <div class="fusion-chamber">
-        <svg viewBox="0 0 200 200" class="chamber-svg">
-          <!-- Background target circle -->
-          <circle cx="100" cy="100" r="90" stroke="rgba(0, 240, 255, 0.05)" stroke-width="1" fill="none" />
-          <circle cx="100" cy="100" r="70" stroke="rgba(0, 240, 255, 0.1)" stroke-width="1.5" stroke-dasharray="6, 4" fill="none" />
-          <circle cx="100" cy="100" r="45" stroke="rgba(0, 240, 255, 0.15)" stroke-width="1" fill="none" />
-          
-          <!-- Pulsing fusion core ring -->
-          <circle cx="100" cy="100" [attr.r]="45 + (fuelInput / 4)" 
-                  [attr.stroke]="isOverheating ? 'var(--color-solar-crimson)' : 'var(--color-cyber-cyan)'" 
-                  stroke-width="3" 
-                  [style.opacity]="0.2 + (coreStability / 200)"
-                  fill="none" class="plasma-glow-ring" />
-          
-          <!-- Revolving core electrons representing activity -->
-          <g class="rotating-core" [style.animation-duration]="(20 - (fuelInput / 5)) + 's'">
-            <!-- Concentric swirling energy arcs -->
-            <path d="M 60,100 A 40,40 0 0,1 140,100" stroke="rgba(0, 240, 255, 0.4)" stroke-width="2" fill="none" stroke-dasharray="10, 10" />
-            <path d="M 50,100 A 50,50 0 0,0 150,100" stroke="rgba(157, 78, 221, 0.4)" stroke-width="2" fill="none" stroke-dasharray="15, 8" />
-            
-            <circle cx="60" cy="100" r="4" fill="var(--color-cyber-cyan)" class="energy-node" />
-            <circle cx="150" cy="100" r="4" fill="var(--color-plasma-purple)" class="energy-node" />
-          </g>
-          
-          <!-- Central Fusion Singularity -->
-          <circle cx="100" cy="100" r="22" 
-                  [attr.fill]="isOverheating ? 'var(--color-solar-crimson)' : 'var(--color-cyber-cyan)'" 
-                  class="singularity" [style.animation-duration]="(5 - (fuelInput / 15)) + 's'" />
-        </svg>
-        
-        <div class="torus-scanline"></div>
+  <div class="mfe-content-grid">
+    <!-- LEFT COLUMN: Employee Database -->
+    <div class="grid-left erp-card">
+      <div class="card-header-row">
+        <h3 class="card-title">Plantilla de Empleados</h3>
+        <span class="status-indicator status-online"></span>
+        <span class="meta-desc">BD_PERFILES CONECTADA</span>
+      </div>
+
+      <div class="table-container">
+        <table class="erp-table">
+          <thead>
+            <tr>
+              <th>Nombre</th>
+              <th>Puesto</th>
+              <th>Departamento</th>
+              <th>Salario Anual</th>
+              <th>Estado</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let emp of employees">
+              <td class="emp-name-cell">
+                <div class="emp-avatar">{{ emp.name.substring(0,2) }}</div>
+                <span>{{ emp.name }}</span>
+              </td>
+              <td>{{ emp.role }}</td>
+              <td>{{ emp.department }}</td>
+              <td class="text-bold">${{ emp.salary | number }}</td>
+              <td>
+                <span class="erp-badge" 
+                      [class.success]="emp.status === 'Activo'"
+                      [class.info]="emp.status === 'Remoto'"
+                      [class.warning]="emp.status === 'Vacaciones'"
+                      [class.danger]="emp.status === 'Licencia'">
+                  {{ emp.status }}
+                </span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
       </div>
     </div>
 
-    <!-- REACTOR TUNER CONTROL PANEL -->
-    <div class="cyber-panel reactor-controls">
-      <div class="card-tag">ACTUATORS INPUTS</div>
-      <h3>TUNING CONTROL BOARD</h3>
-      
-      <!-- FUEL FLOW SLIDER -->
-      <div class="control-slider-group">
-        <div class="slider-meta">
-          <label>QUANTUM FUEL INTENSITY</label>
-          <span class="text-cyan">{{ fuelInput }}%</span>
-        </div>
-        <input type="range" class="mfe-range" min="1" max="100" [(ngModel)]="fuelInput">
-        <span class="slider-hint">Controls reaction rate & temperature generation.</span>
-      </div>
+    <!-- RIGHT COLUMN: Hire Employee Panel -->
+    <div class="grid-right erp-card">
+      <h3 class="card-title">Hiring Panel // Nuevo Ingreso</h3>
+      <p class="meta-desc">Ingresa los datos para dar de alta en nómina e iniciar onboarding.</p>
 
-      <!-- MAGNETIC CONTAINMENT SLIDER -->
-      <div class="control-slider-group">
-        <div class="slider-meta">
-          <label>MAGNETIC CONTAINMENT FIELD</label>
-          <span class="text-purple">{{ magneticField }}%</span>
+      <form (submit)="hireEmployee(); $event.preventDefault();" class="hire-form">
+        <div class="form-group">
+          <label>Nombre Completo</label>
+          <input type="text" name="name" [(ngModel)]="newName" placeholder="ej. Sophia Martínez" class="erp-input" required />
         </div>
-        <input type="range" class="mfe-range range-purple" min="30" max="100" [(ngModel)]="magneticField">
-        <span class="slider-hint">Reinforces stability. Decreases magnetic flux leakages.</span>
-      </div>
 
-      <!-- QUICK COOLANT ACTION CONTROLS -->
-      <div class="coolant-control-box">
-        <div class="slider-meta">
-          <label>REACTOR COOLING LEVEL</label>
-          <span class="text-green">{{ coolantFlow }}%</span>
+        <div class="form-group">
+          <label>Puesto Corporativo</label>
+          <input type="text" name="role" [(ngModel)]="newRole" placeholder="ej. Senior Front-End Engineer" class="erp-input" required />
         </div>
-        <div class="coolant-buttons">
-          <button class="cyber-btn coolant-btn" (click)="adjustCoolant(-10)">FLOW -10%</button>
-          <button class="cyber-btn coolant-btn" (click)="adjustCoolant(10)">FLOW +10%</button>
+
+        <div class="form-row-half">
+          <div class="form-group">
+            <label>Departamento</label>
+            <select name="department" [(ngModel)]="newDept" class="erp-input">
+              <option value="Tecnología">Tecnología</option>
+              <option value="Finanzas">Finanzas</option>
+              <option value="Recursos Humanos">Recursos Humanos</option>
+              <option value="Soporte">Soporte</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Sueldo Anual (USD)</label>
+            <input type="number" name="salary" [(ngModel)]="newSalary" placeholder="ej. 85000" class="erp-input" required />
+          </div>
         </div>
-      </div>
 
-      <!-- SCRAM COMMAND -->
-      <div class="scram-container">
-        <button class="cyber-btn scram-btn" (click)="scramReactor()">EMERGENCY SCRAM</button>
-      </div>
+        <div class="form-group">
+          <label>Esquema de Trabajo</label>
+          <select name="status" [(ngModel)]="newStatus" class="erp-input">
+            <option value="Activo">Presencial (Activo)</option>
+            <option value="Remoto">Remoto</option>
+            <option value="Vacaciones">Vacaciones</option>
+            <option value="Licencia">Licencia Médica</option>
+          </select>
+        </div>
 
+        <button type="submit" class="erp-btn submit-hire-btn">
+          <span>🤝</span> Registrar Alta e Inducción
+        </button>
+      </form>
     </div>
-
   </div>
-
 </div>

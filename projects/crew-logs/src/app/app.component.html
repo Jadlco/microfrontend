@@ -2,85 +2,105 @@
   
   <div class="crew-workspace-grid">
     
-    <!-- LEFT COLUMN: CREW REGISTRY ROSTER -->
+    <!-- LEFT COLUMN: ERP ACTIVE TICKETS ROSTER -->
     <div class="cyber-panel crew-registry-panel">
-      <div class="card-tag">BIOMETRICS DUTY ROSTER</div>
-      <h3>STATION ACTIVE MANIFEST</h3>
-      <span class="panel-hint">Click on any crew member status badge to toggle their duty registry status.</span>
+      <div class="card-tag">HISTORIAL DE TIQUES ACTIVOS</div>
+      <h3>TIQUES DE SOPORTE TÉCNICO</h3>
+      <span class="panel-hint">Haz clic en el estado de cualquier tique para actualizar su proceso en tiempo real.</span>
       
       <div class="crew-cards-list">
-        <div *ngFor="let member of crewMembers" class="crew-card">
-          <!-- Circular Hologram Avatar -->
-          <div class="crew-avatar" [class]="'status-' + member.status.toLowerCase()">
-            <span class="avatar-initials">{{ member.name.substring(0,2).toUpperCase() }}</span>
+        <div *ngFor="let ticket of tickets" class="crew-card">
+          <!-- Circular Initial Avatar -->
+          <div class="crew-avatar" [class]="'status-' + ticket.status.toLowerCase().replace(' ', '-')">
+            <span class="avatar-initials">{{ ticket.customer.substring(0,2).toUpperCase() }}</span>
             <div class="avatar-glitch"></div>
           </div>
           
           <div class="crew-info">
             <div class="crew-header">
-              <span class="crew-name">{{ member.name }}</span>
+              <span class="crew-name">{{ ticket.customer }} <span class="ticket-id">#{{ ticket.id }}</span></span>
               <!-- Toggle Status Badge -->
-              <button class="status-badge" [class]="'badge-' + member.status.toLowerCase()" (click)="cycleStatus(member)">
-                {{ member.status }}
+              <button class="status-badge" [class]="'badge-' + ticket.status.toLowerCase().replace(' ', '-')" (click)="cycleStatus(ticket)">
+                {{ ticket.status }}
               </button>
             </div>
             
             <div class="crew-details">
-              <span class="detail-line"><span class="lbl">ROLE:</span> {{ member.role }}</span>
-              <span class="detail-line"><span class="lbl">SPECIES:</span> {{ member.species }}</span>
-              <span class="detail-line"><span class="lbl">LOCATION:</span> {{ member.location }}</span>
+              <span class="detail-line"><span class="lbl">ASUNTO:</span> {{ ticket.description }}</span>
+              <span class="detail-line">
+                <span class="lbl">PRIORIDAD:</span> 
+                <span class="priority-pill" [class]="'priority-' + ticket.priority.toLowerCase()">{{ ticket.priority }}</span>
+              </span>
+              <span class="detail-line"><span class="lbl">SOPORTE ASIGNADO:</span> {{ ticket.agent }}</span>
             </div>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- RIGHT COLUMN: CAPTAIN'S LOG TERMINAL -->
+    <!-- RIGHT COLUMN: CRM ACTIVITY FEED & TICKET LOGGER -->
     <div class="cyber-panel terminal-logs-panel scanline-card">
-      <div class="card-tag">SECURE NETWORK DATA TRANSMITTER</div>
-      <h3>MISSION CONTROL LOGS</h3>
+      <div class="card-tag">CONSOLA DE CRM DE INTEGRACIÓN CENTRAL</div>
+      <h3>REGISTRO DE SOPORTE Y CRM</h3>
       
       <!-- LOG CONSOLE READOUT -->
       <div class="terminal-console">
         <div class="terminal-header">
-          <span class="console-tab">SYS-LOGS_READER // STABLE_COMMS</span>
-          <span class="console-blink">● SYSTEM CONNECTED</span>
+          <span class="console-tab">CRM_SYNC_READER // LIVE_FEED</span>
+          <span class="console-blink">● SERVICIO DE MENSAJERÍA ACTIVO</span>
         </div>
         
         <div class="console-body">
           <div *ngFor="let log of logs" class="console-row">
             <span class="c-time">[{{ log.timestamp }}]</span>
-            <span class="c-sender">&lt;{{ log.sender }}&gt;</span>
-            <span class="c-text">{{ log.text }}</span>
+            <span class="c-sender">&lt;{{ log.agent }}&gt;</span>
+            <span class="c-text">{{ log.action }}</span>
           </div>
         </div>
       </div>
 
       <!-- LOG SUBMISSION FORM -->
-      <form class="terminal-inputs-form" (submit)="submitLog(); $event.preventDefault()">
+      <form class="terminal-inputs-form" (submit)="submitTicket(); $event.preventDefault()">
         <div class="form-row-split">
           <div class="input-select-group">
-            <label>ENCRYPT TRANSMITTER SENDER</label>
-            <select class="cyber-select" [(ngModel)]="activeLogAuthor" name="author">
-              <option value="CAPT. ROSTOVA">Elena Rostova (Captain)</option>
-              <option value="ENG. VESPER">Jax Vesper (Chief Eng)</option>
-              <option value="DR. NYX">Zephyr Nyx (Biosphere)</option>
+            <label>CLIENTE AFECTADO</label>
+            <input type="text" class="cyber-input" [(ngModel)]="newCustomer" name="customer" placeholder="Ej. Soriana S.A." required>
+          </div>
+
+          <div class="input-select-group">
+            <label>PRIORIDAD</label>
+            <select class="cyber-select" [(ngModel)]="newPriority" name="priority">
+              <option value="ALTA">ALTA</option>
+              <option value="MEDIA">MEDIA</option>
+              <option value="BAJA">BAJA</option>
             </select>
           </div>
           
-          <button type="button" class="clear-terminal-link" (click)="clearLogs()">PURGE ARCHIVE</button>
+          <button type="button" class="clear-terminal-link" (click)="purgeTickets()">RESTAURAR BD</button>
         </div>
 
         <div class="input-textarea-group">
-          <label>TERMINAL TRANSCRIPTION TEXT</label>
+          <label>DESCRIPCIÓN DEL TIQUE DE INCIDENCIA</label>
           <div class="textarea-container">
             <textarea class="cyber-input cyber-textarea" 
-                      placeholder="Type quantum transmission log to broadcast..." 
-                      [(ngModel)]="newLogText" 
-                      name="logText" 
+                      placeholder="Ej. Problemas de conexión con el SAT durante el timbrado..." 
+                      [(ngModel)]="newDescription" 
+                      name="description" 
                       rows="3"
-                      (keydown.enter)="$event.preventDefault(); submitLog()"></textarea>
-            <button type="submit" class="cyber-btn transmit-btn">TRANSMIT</button>
+                      required></textarea>
+            
+            <div class="button-agent-col">
+              <div class="input-select-group-sub">
+                <label>AGENTE</label>
+                <select class="cyber-select cyber-select-sub" [(ngModel)]="newAgent" name="agent">
+                  <option value="Soporte Nivel 1">Soporte Nivel 1</option>
+                  <option value="Soporte Nivel 2">Soporte Nivel 2</option>
+                  <option value="Ingeniería">Ingeniería</option>
+                  <option value="Lucía Fernández">Lucía Fernández</option>
+                </select>
+              </div>
+              <button type="submit" class="cyber-btn transmit-btn">REGISTRAR</button>
+            </div>
           </div>
         </div>
       </form>
@@ -90,3 +110,4 @@
   </div>
 
 </div>
+

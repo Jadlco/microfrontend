@@ -2,6 +2,14 @@ import { Component, OnInit, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 
+interface Invoice {
+  id: string;
+  vendor: string;
+  concept: string;
+  amount: number;
+  status: 'Auditada' | 'Pendiente' | 'Rechazada';
+}
+
 @Component({
   selector: 'app-defense-root',
   standalone: true,
@@ -10,112 +18,60 @@ import { FormsModule } from '@angular/forms';
   styleUrl: './app.component.css'
 })
 export class AppComponent implements OnInit, OnDestroy {
-  // Defensive Calibration
-  shieldCapacitor: number = 85;
-  phaserCharge: number = 30;
-  isWeaponsArmed: boolean = false;
-  
-  // Tactical Radar State
-  threatLevel: 'LOW' | 'MEDIUM' | 'HIGH' | 'CRITICAL' = 'LOW';
-  targetDistance: number = 1420; // light-years or km
-  targetTracking: boolean = true;
-  redAlertActive: boolean = false;
+  // Budget Allocations
+  budgets = [
+    { name: 'Nómina & Sueldos', allocated: 50000, spent: 32000, color: 'success' },
+    { name: 'Operación & Hosting', allocated: 30000, spent: 18500, color: 'info' },
+    { name: 'I+D y Tecnología', allocated: 40000, spent: 22400, color: 'purple' },
+    { name: 'Marketing y Ventas', allocated: 20000, spent: 14500, color: 'warning' }
+  ];
 
-  private tacticalInterval: any;
-  private astMoveAngle: number = 0;
-  
-  // Simulated Target positions inside our map
-  hostileX: number = 140;
-  hostileY: number = 60;
-  asteroidX: number = 40;
-  asteroidY: number = 130;
+  invoices: Invoice[] = [
+    { id: 'FAC-9011', vendor: 'Stark Industries', concept: 'SaaS Enterprise Licenses', amount: 4500, status: 'Auditada' },
+    { id: 'FAC-9012', vendor: 'Wayne Enterprises', concept: 'Cloud Consulting', amount: 2300, status: 'Auditada' },
+    { id: 'FAC-9013', vendor: 'Acme Corp', concept: 'API Infrastructure SSO', amount: 5650, status: 'Auditada' },
+    { id: 'FAC-9014', vendor: 'Amazon Web Services', concept: 'Cloud Hosting & S3 Storage', amount: 1200, status: 'Pendiente' },
+    { id: 'FAC-9015', vendor: 'Slack Technologies', concept: 'Enterprise Chat SSO Integration', amount: 850, status: 'Pendiente' }
+  ];
+
+  auditActive: boolean = false;
 
   ngOnInit() {
-    this.tacticalInterval = setInterval(() => {
-      this.simulateRadar();
-    }, 100);
+    this.dispatchEvent('core-log', {
+      source: 'CONTABILIDAD',
+      message: 'Sistema contable inicializado. Libro diario general abierto para el Q2.',
+      type: 'info'
+    });
+
+    // Sync with the global Audit Mode (Red Alert under the hood)
+    window.addEventListener('red-alert', this.handleGlobalAudit as EventListener);
   }
 
   ngOnDestroy() {
-    if (this.tacticalInterval) {
-      clearInterval(this.tacticalInterval);
-    }
+    window.removeEventListener('red-alert', this.handleGlobalAudit as EventListener);
   }
 
-  simulateRadar() {
-    this.astMoveAngle += 0.02;
-    
-    // Animate target asteroid in orbital path
-    this.asteroidX = Math.round(100 + Math.cos(this.astMoveAngle) * 60);
-    this.asteroidY = Math.round(100 + Math.sin(this.astMoveAngle) * 50);
+  handleGlobalAudit = (event: CustomEvent) => {
+    this.auditActive = !!event.detail?.active;
+  };
 
-    // Hostile ship vector drifts slowly closer
-    if (this.targetTracking) {
-      const targetDistMove = this.redAlertActive ? 4 : 0.8;
-      this.targetDistance = Math.max(12, Math.round((this.targetDistance - targetDistMove) * 10) / 10);
-      
-      // Calculate screen positions based on distance
-      const distanceRatio = Math.min(1000, this.targetDistance) / 1420;
-      this.hostileX = Math.round(100 + (Math.cos(this.astMoveAngle * 0.4 + 2) * 50 * distanceRatio));
-      this.hostileY = Math.round(100 + (Math.sin(this.astMoveAngle * 0.4 + 2) * 50 * distanceRatio));
-      
-      // Upgrade threat level based on distance
-      if (this.targetDistance < 200) {
-        this.threatLevel = 'CRITICAL';
-        if (!this.redAlertActive && Math.random() > 0.95) {
-          this.triggerAlertAutomatically();
-        }
-      } else if (this.targetDistance < 600) {
-        this.threatLevel = 'HIGH';
-      } else if (this.targetDistance < 1000) {
-        this.threatLevel = 'MEDIUM';
-      } else {
-        this.threatLevel = 'LOW';
+  toggleAuditMode() {
+    // Fire event to the global window. The Shell and all other MFEs will catch it!
+    this.dispatchEvent('red-alert', { active: !this.auditActive });
+  }
+
+  triggerReconciliation() {
+    // Settle all "Pendiente" invoices to "Auditada"
+    this.invoices.forEach(inv => {
+      if (inv.status === 'Pendiente') {
+        inv.status = 'Auditada';
       }
-    }
-  }
-
-  triggerAlertAutomatically() {
-    this.dispatchEvent('core-log', {
-      source: 'TACTICAL',
-      message: 'AUTOMATIC SYSTEM ENGAGEMENT: Unidentified intercept vector detected within combat range. Charging deflectors!',
-      type: 'danger'
     });
-    this.toggleRedAlert();
-  }
 
-  toggleRedAlert() {
-    this.redAlertActive = !this.redAlertActive;
-    
-    // Fire event to the global window. The shell will capture this and trigger full visual transitions!
-    this.dispatchEvent('red-alert', { active: this.redAlertActive });
-  }
-
-  toggleWeapons() {
-    this.isWeaponsArmed = !this.isWeaponsArmed;
     this.dispatchEvent('core-log', {
-      source: 'TACTICAL',
-      message: `Weapon system armaments: ${this.isWeaponsArmed ? 'ONLINE & CHARGED' : 'SAFE STANDBY MODE'}.`,
-      type: this.isWeaponsArmed ? 'warning' : 'info'
-    });
-  }
-
-  chargeShields() {
-    this.shieldCapacitor = Math.min(100, this.shieldCapacitor + 15);
-    this.dispatchEvent('core-log', {
-      source: 'TACTICAL',
-      message: `Direct power conduit diverted to deflectors. Capacitor levels: ${this.shieldCapacitor}%.`,
+      source: 'CONTABILIDAD',
+      message: 'CONCILIACIÓN INTEGRAL: Todas las facturas pendientes han sido validadas contra el libro diario.',
       type: 'success'
-    });
-  }
-
-  fireFlares() {
-    this.phaserCharge = Math.max(0, this.phaserCharge - 20);
-    this.targetDistance = Math.min(1420, this.targetDistance + 350); // decoy flares pushed threat further away!
-    this.dispatchEvent('core-log', {
-      source: 'TACTICAL',
-      message: 'Tactical decoy flares discharged. Tracking vector disrupted.',
-      type: 'info'
     });
   }
 
