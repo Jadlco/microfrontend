@@ -1,0 +1,142 @@
+<!-- CosmoOS Core Command Deck Layout -->
+<div class="shell-container" [class.red-alert-active]="isRedAlert">
+  
+  <!-- TOP BAR COMMAND NAVIGATION -->
+  <header class="top-bar">
+    <div class="logo-area">
+      <div class="radar-pulse"></div>
+      <span class="logo-title">COSMO<span class="text-cyan">OS</span></span>
+      <span class="station-id">STATION-DECK // SECTOR-7G</span>
+    </div>
+    
+    <div class="status-deck">
+      <div class="status-item">
+        <span class="status-indicator status-online"></span>
+        <span class="status-label">MAIN COMMS</span>
+      </div>
+      <div class="status-item">
+        <span class="status-indicator" [class.status-online]="!isRedAlert" [class.status-danger]="isRedAlert"></span>
+        <span class="status-label">DEFLECTORS</span>
+      </div>
+      <div class="status-item">
+        <span class="status-indicator" [class.status-online]="cpuUsage < 80" [class.status-warning]="cpuUsage >= 80"></span>
+        <span class="status-label">SYS CORE</span>
+      </div>
+    </div>
+    
+    <div class="header-right">
+      <div class="chrono-clock">{{ currentTime }}</div>
+      <button class="cyber-btn alert-trigger" 
+              [style.--btn-color]="isRedAlert ? 'var(--color-solar-crimson)' : 'var(--color-cyber-cyan)'"
+              (click)="triggerManualAlert()">
+        {{ isRedAlert ? 'STANDBY MODE' : 'RED ALERT' }}
+      </button>
+    </div>
+  </header>
+
+  <!-- WORKSPACE CONTENT GRID -->
+  <div class="workspace-grid">
+    
+    <!-- LEFT CONTROL SIDEBAR -->
+    <aside class="control-sidebar cyber-panel">
+      <div class="section-title">COMMAND PORTS</div>
+      
+      <nav class="navigation-hub">
+        <a routerLink="/telemetry" routerLinkActive="active-port" class="nav-item">
+          <span class="nav-icon">⚡</span>
+          <span class="nav-label">REACTOR CORE</span>
+          <span class="nav-meta">PORT 4201</span>
+        </a>
+        <a routerLink="/biosphere" routerLinkActive="active-port" class="nav-item">
+          <span class="nav-icon">🌱</span>
+          <span class="nav-label">BIOSPHERE</span>
+          <span class="nav-meta">PORT 4202</span>
+        </a>
+        <a routerLink="/defense" routerLinkActive="active-port" class="nav-item">
+          <span class="nav-icon">🛡️</span>
+          <span class="nav-label">TACTICAL CENTER</span>
+          <span class="nav-meta">PORT 4203</span>
+        </a>
+        <a routerLink="/crew-logs" routerLinkActive="active-port" class="nav-item">
+          <span class="nav-icon">👥</span>
+          <span class="nav-label">CREW LOGS</span>
+          <span class="nav-meta">PORT 4204</span>
+        </a>
+      </nav>
+
+      <!-- REALTIME telemetry charts & status sliders inside the sidebar -->
+      <div class="sidebar-metrics">
+        <div class="metrics-header">CORE METRICS</div>
+        
+        <div class="metric-gauge">
+          <div class="metric-info">
+            <span>CPU COMPUTATIONS</span>
+            <span>{{ cpuUsage }}%</span>
+          </div>
+          <div class="gauge-track">
+            <div class="gauge-fill" [style.width.%]="cpuUsage" [class.warning-fill]="cpuUsage > 80"></div>
+          </div>
+        </div>
+
+        <div class="metric-gauge">
+          <div class="metric-info">
+            <span>PLASMA REACTOR</span>
+            <span>{{ reactorCore }}%</span>
+          </div>
+          <div class="gauge-track">
+            <div class="gauge-fill success-fill" [style.width.%]="reactorCore" [class.danger-fill]="isRedAlert"></div>
+          </div>
+        </div>
+
+        <div class="metric-gauge">
+          <div class="metric-info">
+            <span>DEFLECTOR SHIELDS</span>
+            <span>{{ shieldLevel }}%</span>
+          </div>
+          <div class="gauge-track">
+            <div class="gauge-fill" [style.width.%]="shieldLevel" [class.danger-fill]="shieldLevel < 60"></div>
+          </div>
+        </div>
+
+        <div class="metric-gauge">
+          <div class="metric-info">
+            <span>GRAVITY CORE</span>
+            <span>{{ gravityCore }}%</span>
+          </div>
+          <div class="gauge-track">
+            <div class="gauge-fill purple-fill" [style.width.%]="gravityCore"></div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- CENTER VIEWPORT (DYNAMICAL LOAD HOVER) -->
+    <main class="main-viewport cyber-panel scanline-card">
+      <div class="viewport-overlay"></div>
+      <div class="viewport-frame-corner top-left"></div>
+      <div class="viewport-frame-corner top-right"></div>
+      <div class="viewport-frame-corner bottom-left"></div>
+      <div class="viewport-frame-corner bottom-right"></div>
+      
+      <div class="viewport-scroller">
+        <!-- The Loaded Remote microfrontend is compiled and injected here! -->
+        <router-outlet></router-outlet>
+      </div>
+    </main>
+
+    <!-- RIGHT FEED LOGS -->
+    <section class="notification-log cyber-panel">
+      <div class="section-title">COMMAND BROADCAST FEED</div>
+      <div class="log-entries">
+        <div *ngFor="let entry of notifications" class="log-card" [class]="'type-' + entry.type">
+          <div class="log-meta">
+            <span class="log-time">[{{ entry.time }}]</span>
+            <span class="log-source">{{ entry.source }}</span>
+          </div>
+          <p class="log-msg">{{ entry.message }}</p>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</div>

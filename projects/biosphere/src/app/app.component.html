@@ -1,0 +1,161 @@
+<div class="mfe-content">
+  
+  <!-- DOME SECTOR SELECTOR TABS -->
+  <div class="sector-tabs">
+    <button class="tab-btn" [class.active-tab]="activeDomeSector === 'ALPHA'" (click)="selectSector('ALPHA')">
+      <span class="sector-dot green-dot"></span>
+      SECTOR ALPHA: AGRI-CROPS
+    </button>
+    <button class="tab-btn" [class.active-tab]="activeDomeSector === 'BETA'" (click)="selectSector('BETA')">
+      <span class="sector-dot purple-dot"></span>
+      SECTOR BETA: HYDROPONICS
+    </button>
+    <button class="tab-btn" [class.active-tab]="activeDomeSector === 'GAMMA'" (click)="selectSector('GAMMA')">
+      <span class="sector-dot amber-dot"></span>
+      SECTOR GAMMA: OXYGEN FORESTS
+    </button>
+  </div>
+
+  <!-- BIO METRICS GRID -->
+  <div class="bio-metrics-grid">
+    
+    <!-- THERMAL STATE -->
+    <div class="cyber-panel bio-card">
+      <div class="card-tag">BIOSPHERE INCUBATOR</div>
+      <h4>CURRENT TEMP</h4>
+      <div class="bio-value text-green">{{ currentTemp }} <span class="bio-unit">°C</span></div>
+      <div class="bio-desc">Target: {{ targetTemp }}°C • Climate control normal.</div>
+    </div>
+
+    <!-- SOIL MOISTURE -->
+    <div class="cyber-panel bio-card" [class.dry-alert]="soilMoisture < 25">
+      <div class="card-tag">SOIL SATURATION</div>
+      <h4>SOIL MOISTURE</h4>
+      <div class="bio-value text-cyan">{{ soilMoisture }}<span class="bio-unit">%</span></div>
+      <div class="gauge-track">
+        <div class="gauge-fill success-fill" [style.width.%]="soilMoisture" [class.danger-fill]="soilMoisture < 25"></div>
+      </div>
+    </div>
+
+    <!-- ATMOSPHERIC PRESSURE -->
+    <div class="cyber-panel bio-card">
+      <div class="card-tag">BAROMETRIC SEAL</div>
+      <h4>DOME PRESSURE</h4>
+      <div class="bio-value text-purple">{{ domePressure }} <span class="bio-unit">atm</span></div>
+      <div class="bio-desc">Vacuum isolation status secure.</div>
+    </div>
+
+    <!-- CO2 LEVEL -->
+    <div class="cyber-panel bio-card">
+      <div class="card-tag">CARBON SYNTHESIS</div>
+      <h4>CO2 LEVEL</h4>
+      <div class="bio-value text-gold">{{ co2Mix }} <span class="bio-unit">ppm</span></div>
+      <div class="bio-desc">O2 ratio synthesis index.</div>
+    </div>
+
+  </div>
+
+  <!-- CLIMATE TUNING PANELS -->
+  <div class="climate-layout">
+    
+    <!-- GRAPHICAL SEEDLING SCANNER -->
+    <div class="cyber-panel plant-scanner">
+      <div class="card-tag">GROWTH RADAR SCANNER</div>
+      <h3>BOTANICAL HEALTH HARMONICS</h3>
+      
+      <div class="plant-chamber">
+        <!-- Botanical Seedling Graphic in SVG -->
+        <svg viewBox="0 0 100 100" class="plant-svg">
+          <!-- Background scanning circle -->
+          <circle cx="50" cy="50" r="42" stroke="rgba(57, 255, 20, 0.08)" stroke-width="1.5" stroke-dasharray="4, 4" fill="none" />
+          <circle cx="50" cy="50" r="28" stroke="rgba(57, 255, 20, 0.05)" stroke-width="1" fill="none" />
+          
+          <!-- Animated sprinkler drops if active -->
+          <g *ngIf="sprinklersActive" class="water-drops">
+            <line x1="30" y1="20" x2="30" y2="40" stroke="#00f0ff" stroke-width="1.5" stroke-dasharray="3, 3" />
+            <line x1="50" y1="15" x2="50" y2="35" stroke="#00f0ff" stroke-width="1.5" stroke-dasharray="3, 3" />
+            <line x1="70" y1="20" x2="70" y2="40" stroke="#00f0ff" stroke-width="1.5" stroke-dasharray="3, 3" />
+          </g>
+
+          <!-- Ground base -->
+          <path d="M 25,80 Q 50,75 75,80" stroke="rgba(255,255,255,0.15)" stroke-width="2" fill="none" />
+          
+          <!-- Seedling Plant Stem -->
+          <path d="M 50,80 Q 50,60 46,45" stroke="var(--color-biolum-green)" stroke-width="3" fill="none" class="stem-grow" />
+          
+          <!-- Seedling Leaves -->
+          <path d="M 46,45 Q 35,38 38,48 Q 45,52 46,45" fill="var(--color-biolum-green)" class="leaf-left" />
+          <path d="M 46,45 Q 58,40 54,51 Q 48,53 46,45" fill="var(--color-biolum-green)" class="leaf-right" />
+          <path d="M 46,45 Q 45,30 48,30 Q 51,32 46,45" fill="var(--color-biolum-green)" class="leaf-top" />
+          
+          <!-- Glowing growth aura circle -->
+          <circle cx="48" cy="42" r="10" fill="none" stroke="var(--color-biolum-green)" stroke-width="1" stroke-dasharray="3, 2" class="growth-aura" />
+        </svg>
+        
+        <div class="sprinkler-overlay" *ngIf="sprinklersActive">
+          <div class="mist-cloud"></div>
+          <span class="irrigation-text blink text-cyan">IRRIGATION SHOWER ACTIVE</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- CLIMATE CONTROLS PANEL -->
+    <div class="cyber-panel environmental-tuner">
+      <div class="card-tag">ATMOSPHERE INTERFACE</div>
+      <h3>CLIMATE PROFILE CONFIG</h3>
+
+      <!-- TEMPERATURE SLIDER -->
+      <div class="control-slider-group">
+        <div class="slider-meta">
+          <label>INCUBATION TEMPERATURE</label>
+          <span class="text-green">{{ targetTemp }}°C</span>
+        </div>
+        <input type="range" class="mfe-range" min="12" max="36" [(ngModel)]="targetTemp">
+        <span class="slider-hint">Regulates artificial photosynthesis and incubation parameters.</span>
+      </div>
+
+      <!-- CO2 MIX -->
+      <div class="control-slider-group">
+        <div class="slider-meta">
+          <label>CO2 MIX LEVEL</label>
+          <span class="text-gold">{{ co2Mix }} ppm</span>
+        </div>
+        <div class="co2-indicators">
+          <span class="co2-status" [class.text-green]="co2Mix >= 400 && co2Mix <= 600" [class.text-gold]="co2Mix > 600">
+            {{ co2Mix > 600 ? 'HEAVY CARBON RICH' : 'OPTIMAL DAYLIGHT MIX' }}
+          </span>
+        </div>
+      </div>
+
+      <!-- TOGGLES -->
+      <div class="relays-grid">
+        <!-- SPRINKLER RELAY -->
+        <div class="relay-card">
+          <span class="relay-title">SPRINKLERS FEED</span>
+          <div class="relay-control">
+            <span class="relay-state" [class.text-cyan]="sprinklersActive">{{ sprinklersActive ? 'RUNNING' : 'OFFLINE' }}</span>
+            <label class="cyber-toggle">
+              <input type="checkbox" [checked]="sprinklersActive" (change)="toggleSprinklers()">
+              <span class="cyber-slider"></span>
+            </label>
+          </div>
+        </div>
+
+        <!-- VENTILATOR RELAY -->
+        <div class="relay-card">
+          <span class="relay-title">ATMOSPHERE FANS</span>
+          <div class="relay-control">
+            <span class="relay-state" [class.text-green]="ventilationActive">{{ ventilationActive ? 'EXTRACT' : 'SEALED' }}</span>
+            <label class="cyber-toggle">
+              <input type="checkbox" [checked]="ventilationActive" (change)="toggleVentilation()">
+              <span class="cyber-slider"></span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

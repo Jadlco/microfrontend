@@ -1,0 +1,359 @@
+/* 
+=========================================
+      COSMOOS CENTRAL DESIGN SYSTEM
+=========================================
+This stylesheet defines the sci-fi theme tokens and global classes.
+Since all Microfrontends load into the Shell DOM, they automatically
+inherit these styles and variables, ensuring a unified aesthetic!
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Outfit:wght@300;400;500;700&display=swap');
+
+:root {
+  /* Colors */
+  --bg-deep: #05050b;
+  --bg-stars: #020205;
+  --color-cyber-cyan: #00f0ff;
+  --color-biolum-green: #39ff14;
+  --color-plasma-purple: #9d4edd;
+  --color-solar-crimson: #ff0055;
+  --color-gold-warning: #ffaa00;
+  --color-text-bright: #e2e8f0;
+  --color-text-muted: #64748b;
+  
+  /* Glassmorphism */
+  --glass-bg: rgba(10, 10, 20, 0.65);
+  --glass-border: rgba(0, 240, 255, 0.15);
+  --glass-border-hover: rgba(0, 240, 255, 0.4);
+  --glass-blur: blur(12px);
+  --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+
+  /* Glow Effects */
+  --neon-glow-cyan: 0 0 10px rgba(0, 240, 255, 0.35), 0 0 20px rgba(0, 240, 255, 0.15);
+  --neon-glow-green: 0 0 10px rgba(57, 255, 20, 0.35), 0 0 20px rgba(57, 255, 20, 0.15);
+  --neon-glow-purple: 0 0 10px rgba(157, 78, 221, 0.35), 0 0 20px rgba(157, 78, 221, 0.15);
+  --neon-glow-crimson: 0 0 15px rgba(255, 0, 85, 0.6), 0 0 30px rgba(255, 0, 85, 0.3);
+  --neon-glow-gold: 0 0 10px rgba(255, 170, 0, 0.35);
+
+  /* Theme-specific Overrides */
+  --current-primary: var(--color-cyber-cyan);
+  --current-glow: var(--neon-glow-cyan);
+  --current-border: var(--glass-border);
+  --current-border-hover: var(--glass-border-hover);
+}
+
+/* RED ALERT MODE: When active, the shell applies this class to <body> */
+body.red-alert {
+  --bg-deep: #0c0205;
+  --current-primary: var(--color-solar-crimson);
+  --current-glow: var(--neon-glow-crimson);
+  --current-border: rgba(255, 0, 85, 0.3);
+  --current-border-hover: rgba(255, 0, 85, 0.7);
+  animation: red-alert-ambient-pulse 4s infinite ease-in-out;
+}
+
+@keyframes red-alert-ambient-pulse {
+  0%, 100% { background-color: #050102; }
+  50% { background-color: #120104; }
+}
+
+/* Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(10, 10, 20, 0.5);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--current-primary);
+  border-radius: 4px;
+  box-shadow: var(--current-glow);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #ffffff;
+}
+
+/* Core Document Styles */
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: var(--bg-deep);
+  color: var(--color-text-bright);
+  font-family: 'Outfit', system-ui, sans-serif;
+  overflow: hidden;
+  position: relative;
+  transition: background-color 0.8s ease;
+}
+
+/* Cosmic Animated Background (Starfield) */
+body::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: 
+    radial-gradient(1.5px 1.5px at 20px 30px, #ffffff, rgba(0,0,0,0)),
+    radial-gradient(2px 2px at 40px 70px, rgba(255,255,255,0.8), rgba(0,0,0,0)),
+    radial-gradient(1.5px 1.5px at 50px 160px, rgba(0, 240, 255, 0.6), rgba(0,0,0,0)),
+    radial-gradient(2px 2px at 80px 120px, #ffffff, rgba(0,0,0,0)),
+    radial-gradient(2.5px 2px at 150px 30px, rgba(157, 78, 221, 0.5), rgba(0,0,0,0)),
+    radial-gradient(1px 1.5px at 110px 90px, #ffffff, rgba(0,0,0,0)),
+    radial-gradient(2px 2px at 190px 150px, rgba(255,255,255,0.5), rgba(0,0,0,0));
+  background-size: 250px 250px;
+  opacity: 0.35;
+  animation: cosmic-star-drift 200s linear infinite;
+  z-index: 0;
+  pointer-events: none;
+}
+
+@keyframes cosmic-star-drift {
+  from { background-position: 0 0; }
+  to { background-position: 500px 1000px; }
+}
+
+/* Digital Scanlines overlay for futuristic CRT look */
+body::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(
+    rgba(18, 16, 16, 0) 50%, 
+    rgba(0, 0, 0, 0.15) 50%
+  ), linear-gradient(
+    90deg, 
+    rgba(255, 0, 0, 0.03), 
+    rgba(0, 255, 0, 0.01), 
+    rgba(0, 0, 255, 0.03)
+  );
+  background-size: 100% 4px, 6px 100%;
+  pointer-events: none;
+  z-index: 1000;
+  opacity: 0.7;
+}
+
+/* Core Structural layout utilities */
+h1, h2, h3, h4, h5 {
+  font-family: 'Orbitron', system-ui, sans-serif;
+  letter-spacing: 1.5px;
+  margin-top: 0;
+  text-shadow: var(--current-glow);
+}
+
+.text-cyan { color: var(--color-cyber-cyan); text-shadow: 0 0 8px rgba(0, 240, 255, 0.4); }
+.text-green { color: var(--color-biolum-green); text-shadow: 0 0 8px rgba(57, 255, 20, 0.4); }
+.text-purple { color: var(--color-plasma-purple); text-shadow: 0 0 8px rgba(157, 78, 221, 0.4); }
+.text-crimson { color: var(--color-solar-crimson); text-shadow: 0 0 8px rgba(255, 0, 85, 0.4); }
+.text-gold { color: var(--color-gold-warning); text-shadow: 0 0 8px rgba(255, 170, 0, 0.4); }
+
+/* Sci-fi Glassmorphism Panels */
+.cyber-panel {
+  background: var(--glass-bg);
+  border: 1px solid var(--current-border);
+  border-radius: 8px;
+  padding: 1.5rem;
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-shadow);
+  transition: all 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.cyber-panel::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 10px;
+  height: 10px;
+  border-top: 2px solid var(--current-primary);
+  border-left: 2px solid var(--current-primary);
+}
+
+.cyber-panel::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 10px;
+  height: 10px;
+  border-bottom: 2px solid var(--current-primary);
+  border-right: 2px solid var(--current-primary);
+}
+
+.cyber-panel:hover {
+  border-color: var(--current-border-hover);
+  box-shadow: var(--glass-shadow), 0 0 15px rgba(0, 240, 255, 0.1);
+  transform: translateY(-2px);
+}
+
+/* Neon Glow Buttons */
+.cyber-btn {
+  background: rgba(10, 10, 20, 0.8);
+  border: 1px solid var(--btn-color, var(--current-primary));
+  color: var(--btn-color, var(--current-primary));
+  padding: 0.6rem 1.5rem;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.85rem;
+  letter-spacing: 2px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  text-transform: uppercase;
+  overflow: hidden;
+}
+
+.cyber-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    120deg,
+    transparent,
+    rgba(255, 255, 255, 0.15),
+    transparent
+  );
+  transition: all 0.5s ease;
+}
+
+.cyber-btn:hover::before {
+  left: 100%;
+}
+
+.cyber-btn:hover {
+  background: var(--btn-color, var(--current-primary));
+  color: #000000;
+  box-shadow: 0 0 15px var(--btn-color, var(--current-primary));
+  font-weight: 700;
+}
+
+.cyber-btn:active {
+  transform: scale(0.97);
+}
+
+/* Cyber Form Controls */
+.cyber-input {
+  background: rgba(10, 10, 20, 0.8);
+  border: 1px solid var(--current-border);
+  color: var(--color-text-bright);
+  padding: 0.6rem 1rem;
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.9rem;
+  border-radius: 4px;
+  outline: none;
+  transition: all 0.3s ease;
+  width: 100%;
+}
+
+.cyber-input:focus {
+  border-color: var(--current-primary);
+  box-shadow: 0 0 10px rgba(0, 240, 255, 0.2);
+}
+
+/* Cyber Switch */
+.cyber-toggle {
+  position: relative;
+  display: inline-block;
+  width: 48px;
+  height: 24px;
+}
+
+.cyber-toggle input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.cyber-slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-color: rgba(255, 255, 255, 0.1);
+  border: 1px solid var(--current-border);
+  transition: .3s;
+  border-radius: 12px;
+}
+
+.cyber-slider:before {
+  position: absolute;
+  content: "";
+  height: 16px;
+  width: 16px;
+  left: 3px;
+  bottom: 3px;
+  background-color: var(--color-text-muted);
+  transition: .3s;
+  border-radius: 50%;
+}
+
+input:checked + .cyber-slider {
+  background-color: rgba(0, 240, 255, 0.15);
+  border-color: var(--current-primary);
+}
+
+input:checked + .cyber-slider:before {
+  transform: translateX(24px);
+  background-color: var(--current-primary);
+  box-shadow: var(--current-glow);
+}
+
+/* Blinking Alerts & Status indicators */
+.status-indicator {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-right: 8px;
+}
+
+.status-online { background-color: var(--color-biolum-green); box-shadow: var(--neon-glow-green); }
+.status-offline { background-color: var(--color-text-muted); }
+.status-warning { background-color: var(--color-gold-warning); box-shadow: var(--neon-glow-gold); animation: pulse-blink 1.5s infinite ease-in-out; }
+.status-danger { background-color: var(--color-solar-crimson); box-shadow: var(--neon-glow-crimson); animation: pulse-blink 1s infinite ease-in-out; }
+
+@keyframes pulse-blink {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 1; }
+}
+
+/* Scanning Overlay Line Effect */
+.scanline-card {
+  position: relative;
+}
+
+.scanline-card::before {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 2px;
+  background: rgba(0, 240, 255, 0.2);
+  top: 0;
+  left: 0;
+  animation: scanning-bar 6s linear infinite;
+  pointer-events: none;
+  z-index: 10;
+}
+
+@keyframes scanning-bar {
+  0% { top: 0%; opacity: 0; }
+  5% { opacity: 1; }
+  95% { opacity: 1; }
+  100% { top: 100%; opacity: 0; }
+}

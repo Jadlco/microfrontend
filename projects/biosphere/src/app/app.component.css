@@ -1,0 +1,291 @@
+/* Biosphere MFE Specific CSS */
+
+.mfe-content {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  height: 100%;
+}
+
+/* SECTOR SELECTOR TABS */
+.sector-tabs {
+  display: flex;
+  gap: 12px;
+  width: 100%;
+}
+
+.tab-btn {
+  flex: 1;
+  background: rgba(10, 10, 20, 0.65);
+  border: 1px solid var(--current-border);
+  color: var(--color-text-bright);
+  padding: 0.8rem 1rem;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.75rem;
+  letter-spacing: 1px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.tab-btn:hover {
+  border-color: var(--current-border-hover);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.tab-btn.active-tab {
+  background: rgba(57, 255, 20, 0.05);
+  border-color: var(--color-biolum-green);
+  box-shadow: 0 0 15px rgba(57, 255, 20, 0.15);
+  color: var(--color-biolum-green);
+}
+
+.sector-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.green-dot { background-color: var(--color-biolum-green); box-shadow: 0 0 6px var(--color-biolum-green); }
+.purple-dot { background-color: var(--color-plasma-purple); box-shadow: 0 0 6px var(--color-plasma-purple); }
+.amber-dot { background-color: var(--color-gold-warning); box-shadow: 0 0 6px var(--color-gold-warning); }
+
+/* METRICS GRID */
+.bio-metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+}
+
+.bio-card {
+  padding: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 120px;
+}
+
+.bio-value {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 2rem;
+  font-weight: 900;
+  margin: 8px 0;
+  line-height: 1;
+}
+
+.bio-unit {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--color-text-muted);
+}
+
+.bio-desc {
+  font-size: 0.7rem;
+  color: var(--color-text-muted);
+}
+
+.dry-alert {
+  border-color: var(--color-gold-warning);
+  box-shadow: inset 0 0 12px rgba(255, 170, 0, 0.05);
+  animation: dry-pulse 2s infinite ease-in-out;
+}
+
+@keyframes dry-pulse {
+  0%, 100% { border-color: var(--color-gold-warning); }
+  50% { border-color: rgba(255, 170, 0, 0.15); }
+}
+
+/* CLIMATE LAYOUT */
+.climate-layout {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 1rem;
+}
+
+.plant-scanner {
+  display: flex;
+  flex-direction: column;
+}
+
+.plant-chamber {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  background: rgba(0, 0, 0, 0.2);
+  border: 1px dashed rgba(255, 255, 255, 0.05);
+  border-radius: 8px;
+  min-height: 250px;
+  overflow: hidden;
+  margin-top: 1rem;
+}
+
+.plant-svg {
+  width: 200px;
+  height: 200px;
+}
+
+/* BOTANICAL INTERFACE ANIMATIONS */
+.stem-grow {
+  animation: stem-sway 4s infinite ease-in-out;
+  transform-origin: 50px 80px;
+}
+
+@keyframes stem-sway {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-2deg); }
+}
+
+.leaf-left {
+  animation: leaf-sway-l 4s infinite ease-in-out;
+  transform-origin: 46px 45px;
+}
+.leaf-right {
+  animation: leaf-sway-r 4s infinite ease-in-out;
+  transform-origin: 46px 45px;
+}
+.leaf-top {
+  animation: leaf-sway-t 4s infinite ease-in-out;
+  transform-origin: 46px 45px;
+}
+
+@keyframes leaf-sway-l {
+  0%, 100% { transform: rotate(0deg) scale(1); }
+  50% { transform: rotate(-4deg) scale(1.05); }
+}
+@keyframes leaf-sway-r {
+  0%, 100% { transform: rotate(0deg) scale(1); }
+  50% { transform: rotate(4deg) scale(1.05); }
+}
+@keyframes leaf-sway-t {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+}
+
+.growth-aura {
+  transform-origin: 48px 42px;
+  animation: rotate-aura 15s linear infinite;
+  opacity: 0.6;
+}
+
+@keyframes rotate-aura {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* WATER PARTICLES rain fall */
+.water-drops line {
+  animation: drip 1.5s infinite linear;
+}
+
+@keyframes drip {
+  0% {
+    stroke-dashoffset: 20;
+    opacity: 0.8;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0.1;
+  }
+}
+
+.sprinkler-overlay {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  padding-bottom: 1.5rem;
+  background: linear-gradient(to bottom, rgba(0, 240, 255, 0.05) 0%, transparent 80%);
+  pointer-events: none;
+}
+
+.irrigation-text {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.7rem;
+  letter-spacing: 1px;
+}
+
+/* TUNERS & RELAYS */
+.environmental-tuner {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  padding: 1.5rem;
+}
+
+.co2-indicators {
+  padding: 0.5rem;
+  background: rgba(255, 255, 255, 0.02);
+  border-radius: 4px;
+  border-left: 2.5px solid var(--color-gold-warning);
+}
+
+.co2-status {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.7rem;
+  letter-spacing: 1px;
+}
+
+.relays-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-top: auto;
+  border-top: 1.5px solid rgba(255, 255, 255, 0.05);
+  padding-top: 1rem;
+}
+
+.relay-card {
+  padding: 10px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.relay-title {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.5px;
+  color: var(--color-text-muted);
+}
+
+.relay-control {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.relay-state {
+  font-family: monospace;
+  font-size: 0.75rem;
+  font-weight: bold;
+}
+
+/* RESPONSIVE SUBGRID */
+@media (max-width: 1200px) {
+  .bio-metrics-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .climate-layout {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 600px) {
+  .sector-tabs {
+    flex-direction: column;
+  }
+  .bio-metrics-grid {
+    grid-template-columns: 1fr;
+  }
+}

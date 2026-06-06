@@ -1,0 +1,305 @@
+/* Crew Logs MFE Specific CSS */
+
+.mfe-content {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  height: 100%;
+}
+
+.crew-workspace-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 1.35fr;
+  gap: 1rem;
+  height: 100%;
+}
+
+.panel-hint {
+  font-size: 0.7rem;
+  color: var(--color-text-muted);
+  margin-top: 2px;
+  margin-bottom: 12px;
+  display: inline-block;
+}
+
+/* ROSTER LIST STYLING */
+.crew-cards-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  overflow-y: auto;
+  max-height: 400px;
+}
+
+.crew-card {
+  display: flex;
+  gap: 15px;
+  padding: 10px;
+  background: rgba(255, 255, 255, 0.01);
+  border: 1px solid rgba(255, 255, 255, 0.03);
+  border-radius: 6px;
+  transition: all 0.3s ease;
+}
+
+.crew-card:hover {
+  background: rgba(255, 255, 255, 0.03);
+  border-color: rgba(157, 78, 221, 0.2);
+}
+
+/* HIGH-TECH AVATAR HOLOGRAPHIC CHIP */
+.crew-avatar {
+  position: relative;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: rgba(0, 0, 0, 0.4);
+  border: 2px solid var(--color-text-muted);
+  overflow: hidden;
+}
+
+.avatar-initials {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.95rem;
+  font-weight: bold;
+  z-index: 2;
+}
+
+/* Avatar status-driven biometrics glows */
+.crew-avatar.status-active { border-color: var(--color-biolum-green); box-shadow: 0 0 10px rgba(57, 255, 20, 0.3); color: var(--color-biolum-green); }
+.crew-avatar.status-off-duty { border-color: var(--color-gold-warning); box-shadow: 0 0 10px rgba(255, 170, 0, 0.2); color: var(--color-gold-warning); }
+.crew-avatar.status-cryo-sleep { border-color: var(--color-cyber-cyan); box-shadow: 0 0 10px rgba(0, 240, 255, 0.25); color: var(--color-cyber-cyan); }
+.crew-avatar.status-standby { border-color: var(--color-plasma-purple); box-shadow: 0 0 10px rgba(157, 78, 221, 0.3); color: var(--color-plasma-purple); }
+
+.avatar-glitch {
+  position: absolute;
+  top: 0; left: 0; right: 0; height: 100%;
+  background: linear-gradient(rgba(255,255,255,0) 90%, rgba(255,255,255,0.15) 100%);
+  background-size: 100% 12px;
+  animation: hologram-scan 4s linear infinite;
+  pointer-events: none;
+  z-index: 1;
+}
+
+@keyframes hologram-scan {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100%); }
+}
+
+/* CARD DETAILS */
+.crew-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.crew-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.crew-name {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+/* INTERACTIVE STATUS BADGES */
+.status-badge {
+  border: none;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.6rem;
+  font-weight: 700;
+  padding: 3px 6px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.status-badge:hover {
+  transform: scale(1.08);
+}
+
+.badge-active { background: rgba(57, 255, 20, 0.1); color: var(--color-biolum-green); border: 1px solid var(--color-biolum-green); }
+.badge-off-duty { background: rgba(255, 170, 0, 0.1); color: var(--color-gold-warning); border: 1px solid var(--color-gold-warning); }
+.badge-cryo-sleep { background: rgba(0, 240, 255, 0.1); color: var(--color-cyber-cyan); border: 1px solid var(--color-cyber-cyan); }
+.badge-standby { background: rgba(157, 78, 221, 0.1); color: var(--color-plasma-purple); border: 1px solid var(--color-plasma-purple); }
+
+.crew-details {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.detail-line {
+  font-size: 0.7rem;
+  color: var(--color-text-bright);
+}
+
+.detail-line .lbl {
+  color: var(--color-text-muted);
+  font-family: monospace;
+}
+
+/* GREEN CRT TERMINAL CONSOLE */
+.terminal-logs-panel {
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem;
+}
+
+.terminal-console {
+  background: #010804;
+  border: 1px solid #1a5c2d;
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  max-height: 250px;
+  overflow: hidden;
+  box-shadow: inset 0 0 10px #001205;
+}
+
+.terminal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 12px;
+  border-bottom: 1px solid #1a5c2d;
+  background: rgba(26, 92, 45, 0.15);
+}
+
+.console-tab {
+  font-family: monospace;
+  font-size: 0.65rem;
+  color: #55f378;
+}
+
+.console-blink {
+  font-family: monospace;
+  font-size: 0.6rem;
+  color: #55f378;
+  animation: txt-blink 1.5s infinite steps(2);
+}
+
+.console-body {
+  padding: 12px;
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.console-row {
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 0.75rem;
+  line-height: 1.35;
+  color: #55f378;
+  text-shadow: 0 0 2px rgba(85, 243, 120, 0.5);
+}
+
+.c-time {
+  color: #1a5c2d;
+  margin-right: 6px;
+}
+
+.c-sender {
+  color: #9affb2;
+  margin-right: 6px;
+  font-weight: bold;
+}
+
+/* TERMINAL FORMS */
+.terminal-inputs-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 15px;
+}
+
+.form-row-split {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+
+.input-select-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.input-select-group label,
+.input-textarea-group label {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.65rem;
+  letter-spacing: 0.5px;
+  color: var(--color-text-muted);
+}
+
+.cyber-select {
+  background: rgba(10, 10, 20, 0.85);
+  border: 1px solid var(--current-border);
+  color: var(--color-text-bright);
+  padding: 0.5rem;
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.8rem;
+  border-radius: 4px;
+  outline: none;
+  cursor: pointer;
+  width: 220px;
+  transition: all 0.3s ease;
+}
+
+.cyber-select:focus {
+  border-color: var(--current-primary);
+}
+
+.clear-terminal-link {
+  background: none;
+  border: none;
+  color: var(--color-gold-warning);
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.65rem;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.clear-terminal-link:hover {
+  text-shadow: 0 0 5px rgba(255, 170, 0, 0.4);
+}
+
+.input-textarea-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.textarea-container {
+  display: flex;
+  gap: 10px;
+}
+
+.cyber-textarea {
+  flex: 1;
+  resize: none;
+  padding: 8px 12px;
+}
+
+.transmit-btn {
+  --btn-color: var(--color-plasma-purple);
+  width: 120px;
+}
+
+/* RESPONSIVE DESIGN */
+@media (max-width: 1200px) {
+  .crew-workspace-grid {
+    grid-template-columns: 1fr;
+  }
+}

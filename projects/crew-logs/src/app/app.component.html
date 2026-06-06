@@ -1,0 +1,92 @@
+<div class="mfe-content">
+  
+  <div class="crew-workspace-grid">
+    
+    <!-- LEFT COLUMN: CREW REGISTRY ROSTER -->
+    <div class="cyber-panel crew-registry-panel">
+      <div class="card-tag">BIOMETRICS DUTY ROSTER</div>
+      <h3>STATION ACTIVE MANIFEST</h3>
+      <span class="panel-hint">Click on any crew member status badge to toggle their duty registry status.</span>
+      
+      <div class="crew-cards-list">
+        <div *ngFor="let member of crewMembers" class="crew-card">
+          <!-- Circular Hologram Avatar -->
+          <div class="crew-avatar" [class]="'status-' + member.status.toLowerCase()">
+            <span class="avatar-initials">{{ member.name.substring(0,2).toUpperCase() }}</span>
+            <div class="avatar-glitch"></div>
+          </div>
+          
+          <div class="crew-info">
+            <div class="crew-header">
+              <span class="crew-name">{{ member.name }}</span>
+              <!-- Toggle Status Badge -->
+              <button class="status-badge" [class]="'badge-' + member.status.toLowerCase()" (click)="cycleStatus(member)">
+                {{ member.status }}
+              </button>
+            </div>
+            
+            <div class="crew-details">
+              <span class="detail-line"><span class="lbl">ROLE:</span> {{ member.role }}</span>
+              <span class="detail-line"><span class="lbl">SPECIES:</span> {{ member.species }}</span>
+              <span class="detail-line"><span class="lbl">LOCATION:</span> {{ member.location }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT COLUMN: CAPTAIN'S LOG TERMINAL -->
+    <div class="cyber-panel terminal-logs-panel scanline-card">
+      <div class="card-tag">SECURE NETWORK DATA TRANSMITTER</div>
+      <h3>MISSION CONTROL LOGS</h3>
+      
+      <!-- LOG CONSOLE READOUT -->
+      <div class="terminal-console">
+        <div class="terminal-header">
+          <span class="console-tab">SYS-LOGS_READER // STABLE_COMMS</span>
+          <span class="console-blink">● SYSTEM CONNECTED</span>
+        </div>
+        
+        <div class="console-body">
+          <div *ngFor="let log of logs" class="console-row">
+            <span class="c-time">[{{ log.timestamp }}]</span>
+            <span class="c-sender">&lt;{{ log.sender }}&gt;</span>
+            <span class="c-text">{{ log.text }}</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- LOG SUBMISSION FORM -->
+      <form class="terminal-inputs-form" (submit)="submitLog(); $event.preventDefault()">
+        <div class="form-row-split">
+          <div class="input-select-group">
+            <label>ENCRYPT TRANSMITTER SENDER</label>
+            <select class="cyber-select" [(ngModel)]="activeLogAuthor" name="author">
+              <option value="CAPT. ROSTOVA">Elena Rostova (Captain)</option>
+              <option value="ENG. VESPER">Jax Vesper (Chief Eng)</option>
+              <option value="DR. NYX">Zephyr Nyx (Biosphere)</option>
+            </select>
+          </div>
+          
+          <button type="button" class="clear-terminal-link" (click)="clearLogs()">PURGE ARCHIVE</button>
+        </div>
+
+        <div class="input-textarea-group">
+          <label>TERMINAL TRANSCRIPTION TEXT</label>
+          <div class="textarea-container">
+            <textarea class="cyber-input cyber-textarea" 
+                      placeholder="Type quantum transmission log to broadcast..." 
+                      [(ngModel)]="newLogText" 
+                      name="logText" 
+                      rows="3"
+                      (keydown.enter)="$event.preventDefault(); submitLog()"></textarea>
+            <button type="submit" class="cyber-btn transmit-btn">TRANSMIT</button>
+          </div>
+        </div>
+      </form>
+
+    </div>
+
+  </div>
+
+</div>

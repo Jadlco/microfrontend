@@ -1,0 +1,6 @@
+{
+  "telemetry": "http://localhost:4201/remoteEntry.json",
+  "biosphere": "http://localhost:4202/remoteEntry.json",
+  "defense": "http://localhost:4203/remoteEntry.json",
+  "crew-logs": "http://localhost:4204/remoteEntry.json"
+}

@@ -1,0 +1,143 @@
+<div class="mfe-content" [class.danger-zone]="redAlertActive">
+  
+  <!-- TACTICAL MONITOR GRID -->
+  <div class="tactical-grid">
+    
+    <!-- THREAT SEVERITY CARD -->
+    <div class="cyber-panel status-card" [class.threat-critical]="threatLevel === 'CRITICAL' || threatLevel === 'HIGH'">
+      <div class="card-tag">SENSORS THREAT AUDIT</div>
+      <h3>THREAT LEVEL</h3>
+      <div class="stat-value" [class.text-cyan]="threatLevel==='LOW'" [class.text-gold]="threatLevel==='MEDIUM'" [class.text-crimson]="threatLevel==='HIGH' || threatLevel==='CRITICAL'">
+        {{ threatLevel }}
+      </div>
+      <div class="stat-desc">Intercept Vector: <span class="text-cyan font-mono">{{ targetDistance }} km</span></div>
+    </div>
+
+    <!-- SHIELD CAPACITOR CARD -->
+    <div class="cyber-panel status-card">
+      <div class="card-tag">DEFLECTOR STATUS</div>
+      <h3>DEFLECTOR SHIELDS</h3>
+      <div class="stat-value text-purple">{{ shieldCapacitor }}%</div>
+      <div class="gauge-track">
+        <div class="gauge-fill purple-fill" [style.width.%]="shieldCapacitor"></div>
+      </div>
+    </div>
+
+    <!-- ARMAMENTS POWER CHARGE -->
+    <div class="cyber-panel status-card">
+      <div class="card-tag">COAXIAL PHASER CELLS</div>
+      <h3>PHASER BANK CHARGE</h3>
+      <div class="stat-value text-gold">{{ phaserCharge }}%</div>
+      <div class="gauge-track">
+        <div class="gauge-fill" [style.width.%]="phaserCharge" [class.warning-fill]="phaserCharge > 70"></div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- RADAR STAR-MAP SPLIT -->
+  <div class="radar-split">
+    
+    <!-- DYNAMIC SVG SONAR MAP -->
+    <div class="cyber-panel radar-map-box">
+      <div class="card-tag">SONAR DECK GRID</div>
+      <h3>TACTICAL RADAR SCOPE</h3>
+      
+      <div class="radar-chamber">
+        <svg viewBox="0 0 200 200" class="radar-svg">
+          <!-- Concentric rings -->
+          <circle cx="100" cy="100" r="90" stroke="rgba(0, 240, 255, 0.08)" stroke-width="1" fill="none" />
+          <circle cx="100" cy="100" r="65" stroke="rgba(0, 240, 255, 0.1)" stroke-width="1" stroke-dasharray="4, 3" fill="none" />
+          <circle cx="100" cy="100" r="40" stroke="rgba(0, 240, 255, 0.08)" stroke-width="1" fill="none" fill-opacity="0" />
+          <circle cx="100" cy="100" r="15" stroke="rgba(0, 240, 255, 0.15)" stroke-width="1" fill="none" />
+          
+          <!-- Radar Grid Lines -->
+          <line x1="100" y1="10" x2="100" y2="190" stroke="rgba(0, 240, 255, 0.05)" stroke-width="1" />
+          <line x1="10" y1="100" x2="190" y2="100" stroke="rgba(0, 240, 255, 0.05)" stroke-width="1" />
+          
+          <!-- Central station CosmoOS -->
+          <circle cx="100" cy="100" r="6" fill="var(--color-plasma-purple)" class="pulse-station" />
+          <text x="108" y="103" font-size="6" font-family="Orbitron" fill="var(--color-plasma-purple)">COSMO-HQ</text>
+          
+          <!-- SONAR ROTATING SCANNER LINE -->
+          <line x1="100" y1="100" x2="100" y2="10" stroke="var(--current-primary)" stroke-width="1.5" class="radar-sweep" />
+          
+          <!-- FRIENDLY SHUTTLE NODE -->
+          <g>
+            <circle cx="60" cy="70" r="4" fill="var(--color-biolum-green)" class="radar-node-friendly" />
+            <text x="66" y="72" font-size="5" font-family="monospace" fill="var(--color-biolum-green)">CV-MESSENGER</text>
+          </g>
+
+          <!-- PASSING ASTEROID -->
+          <g>
+            <circle [attr.cx]="asteroidX" [attr.cy]="asteroidY" r="3.5" fill="var(--color-gold-warning)" class="radar-node-asteroid" />
+            <text [attr.x]="asteroidX + 6" [attr.y]="asteroidY + 2" font-size="4.5" font-family="monospace" fill="var(--color-gold-warning)">AST-942</text>
+          </g>
+
+          <!-- INTERCEPT HOSTILE SHIP VECTOR -->
+          <g *ngIf="targetTracking">
+            <circle [attr.cx]="hostileX" [attr.cy]="hostileY" r="5.5" fill="var(--color-solar-crimson)" class="radar-node-hostile" />
+            <text [attr.x]="hostileX + 8" [attr.y]="hostileY + 3" font-size="5.5" font-family="Orbitron" font-weight="bold" fill="var(--color-solar-crimson)">INTERCEPT-LOCK</text>
+            
+            <!-- Target crosshairs lock reticle surrounding hostile node -->
+            <g class="reticle-lock" [style.transform]="'translate(' + hostileX + 'px,' + hostileY + 'px)'">
+              <circle cx="0" cy="0" r="10" stroke="var(--color-solar-crimson)" stroke-width="1" stroke-dasharray="3, 3" fill="none" class="reticle-spin" />
+              <line x1="-13" y1="0" x2="-8" y2="0" stroke="var(--color-solar-crimson)" stroke-width="1" />
+              <line x1="8" y1="0" x2="13" y2="0" stroke="var(--color-solar-crimson)" stroke-width="1" />
+              <line x1="0" y1="-13" x2="0" y2="-8" stroke="var(--color-solar-crimson)" stroke-width="1" />
+              <line x1="0" y1="8" x2="0" y2="13" stroke="var(--color-solar-crimson)" stroke-width="1" />
+            </g>
+          </g>
+        </svg>
+        
+        <div class="grid-sweep-line"></div>
+      </div>
+    </div>
+
+    <!-- TACTICAL ACTION PANEL -->
+    <div class="cyber-panel weapon-calibrations">
+      <div class="card-tag">ACTUATORS ARSENAL</div>
+      <h3>TACTICAL ACTION COMMAND</h3>
+
+      <!-- ARMED SWITCH -->
+      <div class="relay-card armed-relay">
+        <span class="relay-title">WEAPONS DIRECTIVE ARMED</span>
+        <div class="relay-control">
+          <span class="relay-state" [class.text-crimson]="isWeaponsArmed">{{ isWeaponsArmed ? 'HOT / HIGH LAUNCH' : 'INHIBIT / STANDBY' }}</span>
+          <label class="cyber-toggle">
+            <input type="checkbox" [checked]="isWeaponsArmed" (change)="toggleWeapons()">
+            <span class="cyber-slider"></span>
+          </label>
+        </div>
+      </div>
+
+      <!-- PHASER SLIDER -->
+      <div class="control-slider-group" *ngIf="isWeaponsArmed">
+        <div class="slider-meta">
+          <label>PHASER RESONATOR LEVEL</label>
+          <span class="text-gold">{{ phaserCharge }}%</span>
+        </div>
+        <input type="range" class="mfe-range" min="0" max="100" [(ngModel)]="phaserCharge">
+        <span class="slider-hint">Direct weapon output energy ratios.</span>
+      </div>
+
+      <!-- ACTIONS COMBAT buttons -->
+      <div class="tactical-actions-box">
+        <button class="cyber-btn shield-charge-btn" (click)="chargeShields()">RECHARGE COILS</button>
+        <button class="cyber-btn flares-btn" (click)="fireFlares()">LAUNCH DECOY FLARE</button>
+      </div>
+
+      <!-- ALARM ACTUATOR BANNER TRIGGER -->
+      <div class="red-alert-trigger-box">
+        <button class="cyber-btn alert-heavy-btn" [class.alert-active]="redAlertActive" (click)="toggleRedAlert()">
+          <span class="hazard-stripe"></span>
+          <span class="btn-alert-text">{{ redAlertActive ? 'SECURE STANDBY RATIO' : 'TRIGGER RED ALERT' }}</span>
+          <span class="hazard-stripe"></span>
+        </button>
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
