@@ -61,7 +61,7 @@
 						"cacheExternalArtifacts": true,
 						"dev": true,
 						"devServer": true,
-						"port": 0
+						"port": 4200
 					}
 				},
 				"extract-i18n": {
@@ -145,7 +145,7 @@
 					},
 					"defaultConfiguration": "development",
 					"options": {
-						"port": 4200
+						"port": 4210
 					}
 				}
 			}
@@ -205,7 +205,7 @@
 						"cacheExternalArtifacts": true,
 						"dev": true,
 						"devServer": true,
-						"port": 0
+						"port": 4201
 					}
 				},
 				"extract-i18n": {
@@ -289,7 +289,7 @@
 					},
 					"defaultConfiguration": "development",
 					"options": {
-						"port": 4201
+						"port": 4211
 					}
 				}
 			}
@@ -349,7 +349,7 @@
 						"cacheExternalArtifacts": true,
 						"dev": true,
 						"devServer": true,
-						"port": 0
+						"port": 4202
 					}
 				},
 				"extract-i18n": {
@@ -433,7 +433,7 @@
 					},
 					"defaultConfiguration": "development",
 					"options": {
-						"port": 4202
+						"port": 4212
 					}
 				}
 			}
@@ -493,7 +493,7 @@
 						"cacheExternalArtifacts": true,
 						"dev": true,
 						"devServer": true,
-						"port": 0
+						"port": 4203
 					}
 				},
 				"extract-i18n": {
@@ -577,7 +577,7 @@
 					},
 					"defaultConfiguration": "development",
 					"options": {
-						"port": 4203
+						"port": 4213
 					}
 				}
 			}
@@ -637,7 +637,7 @@
 						"cacheExternalArtifacts": true,
 						"dev": true,
 						"devServer": true,
-						"port": 0
+						"port": 4204
 					}
 				},
 				"extract-i18n": {
@@ -721,7 +721,7 @@
 					},
 					"defaultConfiguration": "development",
 					"options": {
-						"port": 4204
+						"port": 4214
 					}
 				}
 			}
